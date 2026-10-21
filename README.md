@@ -57,7 +57,7 @@ SETUP DESCRIPTION HERE
 🤓 Stretch Goals
 - [ ] Real-time OS deployment with performance metrics
 - [ ] Stage 2: Transition into specialist classification models with confidence quorum
-    - *example: need min. 2/3 votes to classify as certain attack
+    - *example: need min. 2/3 votes to classify as certain attack*
 - [ ] Extend detectable attacks beyond 1 dataset
     - *MiM attacks*
 
@@ -67,8 +67,8 @@ SETUP DESCRIPTION HERE
 
 ### Dataset
 
-This project uses the [Kitsune Network Attack](https://archive.ics.uci.edu/dataset/516/kitsune+network+attack+dataset)
-dataset from the UC Irvine Machine Learning Repository.
+*This project uses the [Kitsune Network Attack](https://archive.ics.uci.edu/dataset/516/kitsune+network+attack+dataset)
+dataset from the UC Irvine Machine Learning Repository.*
 
 Dataset:
 Kitsune Network Attack [Dataset]. (2019).
