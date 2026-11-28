@@ -16,3 +16,4 @@ uv.lock
 
 # project
 data/
+tests/
