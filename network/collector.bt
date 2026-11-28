@@ -1,0 +1,20 @@
+BEGIN
+{
+    printf("kind,boot_ns,pid,dst_ip,dst_port\n");
+}
+
+tracepoint:sock:inet_sock_set_state
+/args.protocol == 6 && args.family == 2 &&
+ args.oldstate == 7 && args.newstate == 2/
+{
+    printf("connect,%llu,%d,%s,%d\n",
+        (uint64)nsecs(boot),
+        pid,
+        ntop(2, args.daddr),
+        args.dport);
+}
+
+interval:s:1
+{
+    printf("heartbeat,%llu,,,\n", (uint64)nsecs(boot));
+}
