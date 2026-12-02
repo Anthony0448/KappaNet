@@ -1,132 +1,132 @@
-# KappaNet: supervised offline network traffic classification
+# KappaNet: CICIDS2017 supervised Random Forest
 
-Random Forest classification of **BENIGN**, **PortScan**, and lab-defined **SYN_BURST** between two disposable Ubuntu 26.04.1 VMs. You manually configure and run both VMs. No VM provisioning, required SSH automation, Docker, eBPF, malware, or live inference.
+The current milestone is local offline training on the existing CICIDS2017 CSVs. **VM work is postponed.** No capture, network access, root access, or new CICFlowMeter extraction is required: these CSVs already contain labeled flow features.
 
-The original [experiment report](KappaNet_Experiment_Report_1.md) remains unchanged. Its completed-HTTP burst experiment and Isolation Forest results are historical context, not results of this SYN-only classifier. See [baselines](baselines/README.md).
+Two separate protocols are available for binary (`BENIGN` / `ATTACK`) and multiclass models. The **closed-set experiment below** gives each evaluated category training examples and measures within-dataset classification. The preserved **day-held-out baseline** trains Monday–Wednesday, validates Thursday and tests Friday, so its held-out attack families are unseen. These tasks must not be ranked as directly comparable results. See [day-held-out methodology](docs/cicids.md) and [closed-set results](docs/cicids_closedset_results.md).
 
-## Files to copy
+Actual executed results and limitations: [CICIDS results](docs/cicids_results.md).
 
-Copy this checkout to `~/KappaNet` on each VM, excluding `.git`, `.venv`, runtime, datasets and model artifacts. Keep the directory structure: the VM folders import the shared `lab` package. VM1 needs `vm1-generator/`, `lab/`, `scripts/`, root config and requirements. VM2 needs `vm2-victim/`, `lab/`, `scripts/`, root config and requirements. Copying the full source checkout is simplest. `vm1-generator/config.yaml` links to the root config; preserve symlinks or replace it with the same file.
+## Closed-set experiment
 
-```text
-vm1-generator/  setup, generator, modular scenario entry points, role guide
-vm2-victim/     setup, bounded HTTP service, start/stop, tcpdump capture, role guide
-lab/           shared traffic, validation, capture, dataset and learning code
-processing/    raw flow extraction, aligned windows/temporal datasets, validation
-ml/            Random Forest training, evaluation, prediction, representation comparison
-scripts/       install inputs, environment checks, preflight, legacy smoke controller
-baselines/     historical report registry; no Isolation Forest optimization
-src/KappaNet/  preserved original dataset and window inspection utilities
-config.yaml    addresses, interface isolation confirmation, HTTP port, traffic limits
-requirements.txt / uv.lock   pinned runtime / complete dependency lock
-```
-
-## Install and isolate (manual)
-
-Follow [VM setup](docs/vm_setup.md) for hypervisor and static-IP configuration. Use only a host-only network during experiments: VM1 `192.168.56.10`, VM2 `192.168.56.20`, HTTP `8000`. Addresses are configurable. Verify the host also does not route this network outward. Setup scripts never configure adapters or routing.
-
-During temporary installation internet, on VM1:
+The current additional experiment learns each evaluated attack category from the existing CSVs. It uses one 70/15/15 split of exact feature groups, not a day/session split. Classes need at least 100 distinct unambiguous vectors. Every included original class appears in all partitions. Exact duplicates are collapsed, conflicting groups excluded, and rare classes reported separately. Near-duplicate/connection leakage remains possible without session metadata.
 
 ```bash
-cd ~/KappaNet
-./vm1-generator/setup.sh --install
+python ml/cicids.py prepare --protocol closed-set --min-class-size 100 \
+  --input data/raw --output data/cicids_closedset
+python ml/cicids.py train --data data/cicids_closedset --task binary \
+  --output models/cicids_closedset_binary
+python ml/cicids.py train --data data/cicids_closedset --task multiclass \
+  --output models/cicids_closedset_multiclass
+python ml/cicids.py evaluate --data data/cicids_closedset \
+  --model models/cicids_closedset_binary/model.joblib --split validation \
+  --output results/cicids_closedset_binary/validation
+python ml/cicids.py evaluate --data data/cicids_closedset \
+  --model models/cicids_closedset_multiclass/model.joblib --split validation \
+  --output results/cicids_closedset_multiclass/validation
 ```
 
-On VM2:
+After fixing model settings, evaluate each model with `--split test` and fresh `.../test` output paths. This run uses the same fixed defaults throughout: 200 trees, balanced weights, seed 42, two workers; no tuning or threshold adjustment.
 
 ```bash
-cd ~/KappaNet
-./vm2-victim/setup.sh --install
+python ml/cicids.py evaluate --data data/cicids_closedset \
+  --model models/cicids_closedset_binary/model.joblib --split test \
+  --output results/cicids_closedset_binary/test
+python ml/cicids.py evaluate --data data/cicids_closedset \
+  --model models/cicids_closedset_multiclass/model.joblib --split test \
+  --output results/cicids_closedset_multiclass/test
+python ml/cicids.py predict --model models/cicids_closedset_multiclass/model.joblib \
+  --input data/raw/Friday-WorkingHours-Morning.pcap_ISCX.csv \
+  --output results/cicids_closedset_multiclass/friday_morning_predictions.csv
 ```
 
-Disconnect temporary NAT adapters, disable forwarding manually, and set `isolation_confirmed: true` in the identical root config on both VMs. Then VM1: `./vm1-generator/setup.sh --configure`; VM2: `./vm2-victim/setup.sh --configure`. No SSH account/key setup is needed. Manual capture prompts for sudo; do not install passwordless Python privileges. The root-owned capture helper is installed by setup. Historical `ssh` config fields are unused in the manual workflow.
+Existing output paths refuse overwrite. Prediction in that example verifies the CLI on a raw source file already used by this cohort; it is not independent evaluation. For unseen records pass a new matching-schema CSV, with or without Label.
 
-On each VM:
+`split_assignments.csv` records the complete supported cohort assignment, fingerprints, representative source/zero-based record index, duplicate multiplicity and whether each row survived the training cap. `selected_rows.csv` records the actual model records. Source-file membership can overlap; fingerprint membership cannot. Binary/multiclass models share the same prepared rows and split.
+
+See [closed-set results](docs/cicids_closedset_results.md) for measured outcomes and the limits of comparing them to the day-held-out experiment.
+
+## Reproduce the preserved day-held-out baseline
+
+Use the existing virtual environment, or install the locked dependencies:
 
 ```bash
+uv sync --frozen --python 3.13
 source .venv/bin/activate
-python scripts/environment_check.py > environment.json
+python ml/cicids.py prepare --input data/raw --output data/cicids_strict
+python ml/cicids.py train --task binary --output models/cicids_binary_strict
+python ml/cicids.py train --task multiclass --output models/cicids_multiclass_strict
 ```
 
-The installer uses Ubuntu's Python 3 and pinned pip requirements. Supported Python is 3.12–3.14. Local development verified Python 3.13.5 on macOS; installation and wheels on your actual Ubuntu build remain unverified until you run setup and the environment check. Report dependency failures rather than silently substituting package versions.
+Defaults: 200 trees, balanced weights, model/sampling seed 42, two workers. Training caps are 100,000 benign and 25,000 per original attack label; only training data are sampled. Adjust `--benign-cap` / `--attack-cap` when preparing, or `--trees` / `--jobs` when training. New configurations require fresh output directories.
 
-## Collect one independent experiment
-
-VM2:
+Evaluate validation data before choosing any parameter changes:
 
 ```bash
-cd ~/KappaNet/vm2-victim
-./start_services.sh
-./capture.sh start benign run_001
+python ml/cicids.py evaluate --model models/cicids_binary_strict/model.joblib \
+  --split validation --output results/cicids_binary_strict/validation
+python ml/cicids.py evaluate --model models/cicids_multiclass_strict/model.joblib \
+  --split validation --output results/cicids_multiclass_strict/validation
 ```
 
-VM1 (separate console):
+After freezing configuration, evaluate final test data:
 
 ```bash
-cd ~/KappaNet/vm1-generator
-source ../.venv/bin/activate
-python3 traffic_generator.py benign --experiment-id run_001 --seed 101 --profile mixed
+python ml/cicids.py evaluate --model models/cicids_binary_strict/model.joblib \
+  --split test --output results/cicids_binary_strict/test
+python ml/cicids.py evaluate --model models/cicids_multiclass_strict/model.joblib \
+  --split test --output results/cicids_multiclass_strict/test
 ```
 
-VM2 after VM1 finishes:
+Predict another CIC-format CSV, with or without its Label column:
 
 ```bash
-./capture.sh stop
+python ml/cicids.py predict --model models/cicids_binary_strict/model.joblib \
+  --input data/raw/Friday-WorkingHours-Morning.pcap_ISCX.csv \
+  --output results/cicids_binary_strict/friday_morning_predictions.csv
 ```
 
-For scanning use `port_scan` on both capture and generator commands with a new ID. For SYN-only probes use `syn_burst` on both and run VM1 with explicit sending privileges:
+Predictions preserve input row order. Only load locally trusted joblib files. Models, reports and prepared data already generated in this session must not be overwritten; use different output paths to reproduce. Output creation fails explicitly if a directory/file already exists.
+
+## Data and artifacts
+
+- `lab/cicids.py` and `ml/cicids.py`: CIC-specific preparation, training, evaluation and prediction.
+- `data/cicids_strict/manifest.json`: source hashes, schema, fixed partitions, cleaning counts, distributions and sampling policy.
+- Prepared train/validation/test joblib files, a selected-row audit and conflicting-row audit. Staging chunks retain the source features for reproducibility; chunk indices map back to source files through import order.
+- `models/cicids_{binary,multiclass}_strict/`: fitted pipelines and training metadata.
+- `results/cicids_{binary,multiclass}_strict/`: JSON/CSV metrics, per-original-label recall, false-positive rates, confusion matrices and importance PNGs.
+
+The eight local source CSVs contain 2,830,743 rows. Original files are never rewritten. Cleaning substantially changes the empirical distribution; report exact exclusions rather than treating the cleaned benchmark as the original dataset. Session/day correlation and missing connection identifiers limit independence claims.
+
+Tests: `uv run --frozen pytest -q`; static checks: `uv run --frozen ruff check .`.
+
+## Preserved work
+
+The [historical experiment report](KappaNet_Experiment_Report_1.md), [baseline registry](baselines/README.md), VM scripts and previous dataset utilities remain preserved. The [manual VM workflow](docs/vm_workflow.md) is deferred. Do not feed VM datasets into the CIC-specific model without verifying feature definitions, units and ordered schema. No equivalence between lab scenarios and CIC attack categories is assumed.
+
+Pilot artifacts under `data/cicids`, `models/cicids_binary`, `models/cicids_multiclass` and corresponding results are superseded: their global label-conflict audit could let later labels affect training exclusions. Only the `strict` paths above are the final pipeline. No hyperparameters were selected using pilot scores; final defaults remain fixed at 200 trees.
+
+## Binary decision-threshold analysis
+
+The forest can remain frozen while a separate decision policy is selected from **Thursday validation only**:
 
 ```bash
-sudo ../.venv/bin/python traffic_generator.py syn_burst --experiment-id syn_001 \
-  --seed 301 --duration 30 --max-requests 100 --max-connections 2 --rate 10
+python ml/cicids.py tune-threshold --model models/cicids_binary_strict/model.joblib \
+  --max-fpr 0.001 --output results/cicids_binary_strict/threshold_validation
+python ml/cicids.py evaluate --model models/cicids_binary_strict/model.joblib \
+  --split test --decision-policy results/cicids_binary_strict/threshold_validation/decision_policy.json \
+  --output results/cicids_binary_strict/test_threshold_001
+python ml/cicids.py predict --model models/cicids_binary_strict/model.joblib \
+  --decision-policy results/cicids_binary_strict/threshold_validation/decision_policy.json \
+  --input data/raw/Friday-WorkingHours-Morning.pcap_ISCX.csv \
+  --output results/cicids_binary_strict/friday_morning_threshold_predictions.csv
 ```
 
-Do not run the entire experiment as root: only that raw SYN command and the installed capture helper need privileges. SYN source addresses are never spoofed; up to four concurrent probes wait at most 0.5 seconds for a response, without retries. Capture files retain OS-generated resets. Hard SYN limits are 200 emitted probes, 20 starts/second and 30 seconds. Other traffic permits at most 500 operations and 120 seconds. The configured rate is a ceiling; distinct seeds select effective pacing at 60–100% of it, recorded in journals.
+Those output paths already contain this run; use fresh paths to reproduce. Policies are separate read-only JSON files and commands refuse overwrite. Model, feature-order, manifest and evaluation validation-artifact hashes are checked. Without `--decision-policy`, evaluation/prediction retains the original classifier behavior. Only trusted local joblib models should be loaded.
 
-Benign profiles: `mixed`, `paced`, `bursty`, `periodic`. All include varied response sizes and bounded file downloads. Use profiles, rates, concurrency, counts, and globally unique seeds across runs. The default 30-second run supports complete ten-second observations. Very short or sparse runs can yield no usable windows.
+Selection maximizes attack TP under `floor(max_fpr × benign validation count)`, then minimizes FP, then chooses the highest threshold. Decisions use `ATTACK score >= threshold`; score ties cannot be split. An above-maximum threshold permits zero alerts; such a zero-detection result is explicitly flagged as unusable. No forest retraining or probability calibration is performed. Thresholds are not guaranteed to meet the same FPR on other data.
 
-Collect **at least six independent captures per original class**, preferably more, with distinct seeds and varied conditions. Reusing one capture under multiple IDs is rejected. Use the same harmless HTTP destination port for benign and SYN traffic to reduce port shortcuts.
+The selected 0.56 threshold met the 0.1% validation FPR budget but substantially reduced recall. It is an analyzed tradeoff, **not a recommended replacement default**. Friday comparisons are retrospective because those labels/results were already inspected. See [threshold results](docs/cicids_threshold_results.md) for actual metrics and charts.
 
-## Transfer artifacts manually
+## Optional stronger connection/time grouping
 
-From VM1 copy `data/manifests/<id>.traffic.json` to the offline machine's `data/manifests/`. Root-created SYN journals may require sudo to copy/chown before transfer.
-
-From VM2 copy `/var/lib/kappanet/captures/<scenario>_<id>.pcap` to `data/pcaps/`, and matching `.capture.json` and `.tcpdump.log` to `data/manifests/`. Preserve filenames. These paths contain the actual tcpdump recordings and statistics. Also retain both environment reports. Use a shared folder or removable media; no SSH is required.
-
-## Offline features, datasets and Random Forest
-
-Run on VM2 or an offline host with the dependencies and tcpdump/libpcap installed:
-
-```bash
-source .venv/bin/activate
-# Optional whole-capture raw flow archive:
-python processing/extract_features.py --input data/pcaps --output data/features
-# Pair manual artifacts, build shared windows, extract per-window CICFlowMeter features:
-python processing/build_dataset.py
-python processing/validate_dataset.py
-python ml/train.py --model random_forest --task binary
-python ml/evaluate.py --model random_forest --task binary --partition validation
-# Freeze configuration before evaluating the final test runs:
-python ml/evaluate.py --model random_forest --task binary
-python ml/train.py --task multiclass
-python ml/evaluate.py --task multiclass
-python ml/compare_representations.py --task multiclass
-python ml/predict.py --model-file models/random_forest_multiclass.joblib \
-  --input data/processed/combined.csv --output results/predictions.csv
-```
-
-For genuinely unseen predictions collect new runs and build into another output/cache directory, then pass its `combined.csv` to prediction. It must have the same ordered feature schema. No labels are used as predictive inputs.
-
-`build_dataset.py` writes `cic.csv`, `temporal.csv`, `combined.csv`, schemas, statistics and quarantine reasons. Its per-window PCAPs/raw features are retained in `data/window_features/`. Use fresh `--output` and `--feature-cache` directories for reprocessing. CICFlowMeter-only window features are aggregates of window-bounded flows, not full-session flow features. `processing/temporal_features.py` invokes the same aligned builder to avoid divergent observation sets.
-
-Training reserves whole runs: three train / one validation / two final test per class at six runs (extra runs join training). A global unique-seed requirement prevents seed reuse. All representations use the same split and observations. Validation IDs are reserved for model selection, not automatically used to tune parameters. Use `--trees`, `--max-depth`, `--min-samples-leaf`, `--class-weight`, `--jobs` for explicit configurations. Final test results must not guide further tuning. Models refuse overwrite; use `--output` and evaluation's `--model-file` for versions.
-
-The preserved flow-level builder (`processing/build_flow_dataset.py`) and original controller remain available for old controller manifests. Their flow-level task and older split policy are separate historical baselines, not part of the aligned window comparison.
-
-## Quality and remaining validation
-
-Read [methodology](docs/methodology.md). CICFlowMeter 0.4.0 has verified upstream reversed-IP and initial-packet-double-count quirks. Raw features are preserved and those biases must accompany any research report. No compatibility with CICIDS2017 is claimed.
-
-Local tests use clearly identified synthetic fixtures and a real loopback HTTP service; no VM was accessed and no live SYN probe was sent. Run `uv sync --frozen --python 3.13` then `uv run --frozen pytest -q` for developer tests. Record actual Ubuntu environment checks, packet drops, excluded windows and run counts before interpreting results.
-
-Additional scenarios, secondary models, and CICIDS2017 comparison remain deferred until your manual three-class pipeline succeeds. No fabricated research captures, fitted research models or performance scores are included.
+The closed-set experiment works with the original CSVs. A stronger connection/time grouping study would need richer **GeneratedLabelledFlows.zip** metadata, which are not currently accessible. The [intake checker](docs/cicids_metadata_next.md) remains available if that archive becomes accessible. It does not substitute feature fingerprints for session identity or certify independence from missing metadata.
