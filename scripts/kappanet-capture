@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+cd /
+exec /usr/bin/python3 -I /usr/local/lib/kappanet/capture_admin.py "$@"

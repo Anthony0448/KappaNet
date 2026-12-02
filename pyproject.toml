@@ -1,11 +1,21 @@
 [project]
 name = "kappanet"
-version = "0.1.0"
-requires-python = ">=3.13"
+version = "0.2.0"
+description = "Isolated VM traffic experiments and offline flow classification"
+requires-python = ">=3.12,<3.15"
 dependencies = [
-    "keras>=3.15.1",
-    "pandas>=3.0.6",
-    "requests>=2.34.2",
-    "scikit-learn>=1.9.1",
-    "tqdm>=4.70.1",
+  "PyYAML>=6.0.2,<7", "numpy>=2.1,<3", "pandas>=2.2,<4",
+  "scikit-learn>=1.7,<2", "matplotlib>=3.9,<4", "joblib>=1.4,<2",
+  "requests>=2.32,<3", "tqdm>=4.66,<5", "cicflowmeter==0.4.0",
 ]
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]
+markers = ["integration: real local service or extractor", "vm: requires isolated Ubuntu VMs"]
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
