@@ -1,19 +1,55 @@
+# Local OS, Python, and tool caches
 .DS_Store
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
 .venv/
+venv/
+env/
+
+# Local tests are intentionally not shared in this repository.
+/tests/
+
+# Secrets and local configuration; nonsecret examples may be committed.
 .env
-runtime/
-data/**
-!data/**/
-!data/**/.gitkeep
-models/**
-!models/.gitkeep
-results/**
-!results/.gitkeep
+.env.*
+!.env.example
+.ssh/
+.aws/
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Runtime files and incomplete/generated outputs
+/runtime/
 *.partial
-*.egg-info/
-tests/
-requirements.txt
+*.tmp
+*.log
+
+# Raw/prepared data stay local. Preserve empty directory placeholders.
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+
+# Share only the two selected closed-set models and their metadata.
+/models/**
+!/models/.gitkeep
+!/models/cicids_closedset_binary/
+!/models/cicids_closedset_binary/model.joblib
+!/models/cicids_closedset_binary/training.json
+!/models/cicids_closedset_multiclass/
+!/models/cicids_closedset_multiclass/model.joblib
+!/models/cicids_closedset_multiclass/training.json
+
+# Generated metrics/predictions/charts stay local; docs contain curated summaries.
+/results/**
+!/results/.gitkeep
+
+# Commit pyproject.toml, uv.lock, and requirements.txt for reproducibility.

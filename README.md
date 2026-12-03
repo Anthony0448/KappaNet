@@ -130,3 +130,56 @@ The selected 0.56 threshold met the 0.1% validation FPR budget but substantially
 ## Optional stronger connection/time grouping
 
 The closed-set experiment works with the original CSVs. A stronger connection/time grouping study would need richer **GeneratedLabelledFlows.zip** metadata, which are not currently accessible. The [intake checker](docs/cicids_metadata_next.md) remains available if that archive becomes accessible. It does not substitute feature fingerprints for session identity or certify independence from missing metadata.
+
+## Sharing the models with teammates
+
+Commit source code, manual VM preparation scripts, nonsecret configuration examples, documentation, `pyproject.toml`, `uv.lock`, and `requirements.txt`. The ignore rules also allow exactly these current model artifacts:
+
+```text
+models/cicids_closedset_binary/model.joblib
+models/cicids_closedset_binary/training.json
+models/cicids_closedset_multiclass/model.joblib
+models/cicids_closedset_multiclass/training.json
+```
+
+The weights total about 22 MB. Every other model artifact stays ignored until explicitly selected. Keep raw/prepared data, captures, generated result directories/predictions, runtime files, environments, caches, credentials, and the entire root `tests/` directory out of commits. Curated research summaries in `docs/` remain shareable. Do not force-add ignored files.
+
+After cloning, install the locked environment from the repository root:
+
+```bash
+uv sync --frozen --python 3.13
+```
+
+The saved bundles include both imputation and Random Forest classification. No retraining, VM, or dataset download is needed merely to load them. Use the saved training environment; cross-version scikit-learn pickle compatibility is not guaranteed. Only load model files from a trusted source.
+
+```python
+from pathlib import Path
+import joblib
+import pandas as pd
+
+bundle = joblib.load(Path("models/cicids_closedset_binary/model.joblib"))
+# For multiclass, use models/cicids_closedset_multiclass/model.joblib.
+features = bundle["features"]  # Ordered numerical schema; identifiers are excluded.
+print(bundle["pipeline"].classes_)  # Actual model output labels.
+print(bundle["training_labels"])   # Original CIC categories covered by training.
+
+# Your own numerical feature records, with the normalized schema in training.json:
+records = pd.read_csv("my_feature_records.csv")
+x = records.loc[:, features].apply(pd.to_numeric, errors="raise")
+x = x.replace([float("inf"), float("-inf")], float("nan"))
+predictions = bundle["pipeline"].predict(x)
+```
+
+`training.json` documents the 76 ordered input features, original training labels, task, protocol, package versions, model parameters and prepared-manifest hash. The multiclass model covers 12 categories including BENIGN; Heartbleed, Infiltration and SQL injection are excluded. The binary model maps the supported attack categories to ATTACK; it is not independently validated for the excluded categories.
+
+Teammates can create their own local `tests/` folder and run:
+
+```bash
+uv run --frozen pytest tests/ -q
+```
+
+Tests are deliberately not distributed in Git, so a fresh clone contains no shared test suite. An empty local test directory produces pytest's normal "no tests collected" result. Write local tests for bundle loading, feature order, missing/infinite input handling, persistence and prediction output. Synthetic records can check behavior and shape, but meaningful accuracy/recall assertions require suitable labeled evaluation data; the large datasets and prepared split artifacts are not included in Git. Do not silently use a different split and compare it with the documented scores.
+
+For raw CIC-format CSVs (including original header names), use `ml/cicids.py predict` as documented above; that CLI performs the source-column normalization. The Python example expects already normalized numerical feature names.
+
+Review changes before committing. Tracking removal of previously committed tests will appear as staged deletions, while local test files remain available and ignored. No commit or push is performed by the ignore-rule update.
