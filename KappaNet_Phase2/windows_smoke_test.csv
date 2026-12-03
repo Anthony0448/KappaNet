@@ -1,0 +1,6 @@
+session,split,window,profile,label,total,peak,peak_share,active_seconds,std_per_second
+smoke_0,smoke,0,idle,0,0,0,0.0,0,0.0
+smoke_0,smoke,1,short_cluster,0,20,9,0.45,8,2.4899799195977463
+smoke_0,smoke,2,irregular,0,16,4,0.25,8,1.2
+smoke_0,smoke,3,steady,0,16,2,0.125,9,0.66332495807108
+smoke_0,smoke,4,repeated_cluster,1,12,6,0.5,2,2.4

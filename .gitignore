@@ -3,17 +3,40 @@
 
 # python
 __pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
 .python-version
 
 # environments
 .env
+.env.*
+!.env.example
 .venv
 env/
 venv/
 
-# uv
-uv.lock
-
 # project
 data/
 tests/
+
+# Local project memory and preserved pre-import originals
+AGENTS.md
+.local-artifacts/
+
+# Raw captures, model weights, packaged copies, and runtime logs stay local.
+# Small CSV/JSON analysis exports remain shareable evidence.
+*.pcap
+*.pcapng
+*.joblib
+*.zip
+*.log
+KappaNet_PCAP/Colab/run_*/
+KappaNet_Phase2/captures_phase2/
+KappaNet_Phase3/captures_phase3/
+
+# Future experiment outputs
+/results/
+/models/
+/runtime/

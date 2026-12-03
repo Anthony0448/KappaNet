@@ -1,0 +1,20 @@
+{
+  "stage": "development",
+  "python": "3.13.18",
+  "sklearn": "1.8.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "archive_sha256": "55417487f8c8747566b010c4d71ae01603b2c4530b10298c40d3588b9b32b693",
+  "script_sha256": {
+    "analyze.py": "3a7f286f275fba4ccb6795c262fc9ec46d7fa3dab3a35e651ab99b6bd301d595",
+    "extract.py": "3f6139bdfd85057d2094b50ad1a6cc679f69f2b0302a7e20a1ff1aba5a0d4d99",
+    "sender.py": "94416c77668d74cad3b6268b912345701a7e2bb7b7365c84ecec2fc9b118f7bb"
+  },
+  "thresholds": {
+    "peak_rule": 11.0,
+    "logistic_base": 0.5403219491610532,
+    "isolation_base": 0.6366108744158201,
+    "logistic_expanded": 0.4854222755043778,
+    "isolation_expanded": 0.5997292649301973
+  }
+}

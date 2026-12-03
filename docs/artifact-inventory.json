@@ -1,0 +1,625 @@
+{
+  "review_date": "2026-12-03",
+  "purpose": "Original pre-commit review hashes; repository_sha256 identifies intentionally prepared working copies when different. Paths are repository-relative; raw artifacts and original backups remain local.",
+  "repository": "git@github.com:Anthony0448/KappaNet.git",
+  "head": "2c018872f45c42abfbc1376e9e07f261f8c80db7",
+  "remote_refs": {
+    "main": "2c018872f45c42abfbc1376e9e07f261f8c80db7",
+    "CIC": "2e074208b7d8d88b127dcf4f405fba1fc23376e1",
+    "test/ebpf": "e4cb273e487c157c603fd824eefe367c2ee9c620"
+  },
+  "files": [
+    {
+      "path": "KappaNet_Experiment_Report.md",
+      "bytes": 36732,
+      "sha256": "e67a96a34d9dbb9417f371b97c7ad967a500af0a65f02c8a3517d13cfcf98949"
+    },
+    {
+      "path": "KappaNet_Experiment_Report_Phase2.md",
+      "bytes": 20700,
+      "sha256": "bb5927385b49ce7486fe15538977e2a5a2f3860c6c5f7d68618326285f015829"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results/results/feature_schema.json",
+      "bytes": 300,
+      "sha256": "a6c886c8cae7180755fac0bea290f247ed4e95f0eb83366a707d98c85aed3360"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results/results/metrics.json",
+      "bytes": 1698,
+      "sha256": "2a25f0eeccdb4af17087b3dc15c5ce7c48eea9d0e1e6d4888dbb2747e3ce0e90"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results/results/model.joblib",
+      "bytes": 227328,
+      "sha256": "03bfede69af172e4a2e0b56bebe6a00badf25ca59ad9a936857b67126c9bf3e5"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results/results/results.md",
+      "bytes": 660,
+      "sha256": "1564473a77e8d84bef45420596aebee3ba6a31863ff5b796d6d7c2ee0251d8b0"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results/results/test_predictions.csv",
+      "bytes": 9031,
+      "sha256": "4cf8acfb51752589d6ff2f64f811395cffca7434c811abf0db8dbe322dc6a368"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results/results/timeline.png",
+      "bytes": 64023,
+      "sha256": "592073767c048df76e277c668a250fc58bba34da939fd743d503c72efa67fb3d"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results/windows/burst_test.csv",
+      "bytes": 1444,
+      "sha256": "26f03373929233a3879c67b8a0d919b574c81665e541a6131f2cd14bf6929bd5"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results/windows/manifest.csv",
+      "bytes": 221,
+      "sha256": "3faa7da89ac7a8064aa2fc6d42f49597e56d081fc1e29a7f79fdb829a331ca43"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results/windows/ordinary_test.csv",
+      "bytes": 3613,
+      "sha256": "f8b2f31f10c9915eb56ba7dd1f14d547956b3513f316e70b5aa63f1a144f131e"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results/windows/ordinary_train.csv",
+      "bytes": 3673,
+      "sha256": "9969c5799a4a6ce661a454d3da0fdc87eacb6fbc77680460180b54a9c33b46ff"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results/windows/ordinary_val.csv",
+      "bytes": 3553,
+      "sha256": "62d1abd16814516eb49c631149acc972065c5d84da843f56e635c107654aca21"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/KappaNet_results.zip",
+      "bytes": 64870,
+      "sha256": "05a63434a76ed8925041ffb717da92a6c80d378318a3e870c656866be43c7e0f"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/captures.zip",
+      "bytes": 383623,
+      "sha256": "0e85ef892220e63c526182261fe4199b8299bc5a722cb1b263f142fc9bd7eb55"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/burst_test/schedule.json",
+      "bytes": 4233,
+      "sha256": "11c08e40586f5f9613edb5b7621effb1950d6b8a886e8659d6c8159ffcbd725e"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/burst_test/sender.log",
+      "bytes": 321,
+      "sha256": "bd1785d4e5d1319d02b0517da221eff974a8a018d49ea35e4c64948144794e4e"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/burst_test/tcpdump.log",
+      "bytes": 170,
+      "sha256": "7516d4112b1f356169a53698d703b67455e10ec16828c8692711deb666551c06"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/burst_test/traffic.pcap",
+      "bytes": 172085,
+      "sha256": "3ed38f1474587c4e4906eba401745bb884ba3789165fbacb83e34fbb3ec9ea9f"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_test/schedule.json",
+      "bytes": 10378,
+      "sha256": "fff2a01f02fd1af11405889fa7a4fa6957b1a370fb533604dc19cc0ca5e2470c"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_test/sender.log",
+      "bytes": 212,
+      "sha256": "2d4fdc6f67f05fc4dd59033bd90a03e53758806480d45ee956affccf7dc64b4f"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_test/tcpdump.log",
+      "bytes": 170,
+      "sha256": "4a7b209eaea236b38da1903bbf4d12e40386df2764afc937c78c4e23e527efd0"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_test/traffic.pcap",
+      "bytes": 426845,
+      "sha256": "3a3a05e66e93f4d9e3de94946cd116ee6fdff1a72ed8513001211af4c7670323"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_train/schedule.json",
+      "bytes": 10377,
+      "sha256": "143666dfa914f04d2754945674903e1da6839442ec16e948051fbd615153147a"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_train/sender.log",
+      "bytes": 214,
+      "sha256": "cd51a969c53c6a6f09987b8c47d6233bb540327a9d4474c4cf748ec3144c3b1a"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_train/tcpdump.log",
+      "bytes": 170,
+      "sha256": "419d16f177f52ede2dd7fda53d537a9fd5128b2653d170937ba1fb55e3a67710"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_train/traffic.pcap",
+      "bytes": 426505,
+      "sha256": "53bc8978036a8a643ea33bae84e1e4a862dcd21d0ab1988a2b0618e0580a48de"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_val/schedule.json",
+      "bytes": 10375,
+      "sha256": "5cd53670ddca2be1b3a6b6eea6167a80a58775573f7114d3fce81c9712208c9c"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_val/sender.log",
+      "bytes": 210,
+      "sha256": "ebde756caf668d17f4c422edbedc6fb5b591e2c6e643b77d086e69a2dfa3e41f"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_val/tcpdump.log",
+      "bytes": 170,
+      "sha256": "0f60874560e87db805397f072b320374362006c3725fff13abf5b74e402bf6aa"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m/raw/ordinary_val/traffic.pcap",
+      "bytes": 426411,
+      "sha256": "704a30f54ed5b2fa1a77853fbb78b7abe8f380d7158561467550e8a4689bf711"
+    },
+    {
+      "path": "KappaNet_PCAP/Colab/run_20261201_183748_b6wcj6_m.zip",
+      "bytes": 757783,
+      "sha256": "d981ba34056d37b3b15dc76bef9d3e14e424f109d92a9cfbd4d7e90a00ad14a3"
+    },
+    {
+      "path": "KappaNet_PCAP/KappaNet_PCAP.ipynb",
+      "bytes": 2491,
+      "sha256": "82bfbd5095f1b1a7b09a68fd71afe892824d632ca32dbc3d9eab87a154932b29",
+      "repository_sha256": "15f56fa56ffac436fdb762437c2ee0b28a79da63d16936dff46f63b48405cde9",
+      "local_original_copy": ".local-artifacts/repository-preparation/KappaNet_PCAP/KappaNet_PCAP.ipynb",
+      "preparation": "Removed outputs and execution/user metadata; cell sources unchanged."
+    },
+    {
+      "path": "KappaNet_PCAP/README.md",
+      "bytes": 10237,
+      "sha256": "228f7f0b81b03ad0b22d56c51f11fd71ddd3f64cbd870af5ac8a544a01b9f4e9"
+    },
+    {
+      "path": "KappaNet_PCAP/capture.sh",
+      "bytes": 603,
+      "sha256": "c849c59a42d1de067076b2e343789acb7396b557890760d3e795407dac392d9b"
+    },
+    {
+      "path": "KappaNet_PCAP/collector.py",
+      "bytes": 4991,
+      "sha256": "6dc71f57727734dbef2c84ac50bad13699bddcab9ce7a51400c4ae1fccbd3858"
+    },
+    {
+      "path": "KappaNet_PCAP/core.py",
+      "bytes": 4099,
+      "sha256": "07a3d2187ecad388ab6277b0bfac889554f84ae0b6a31c84561094d31f53a915"
+    },
+    {
+      "path": "KappaNet_PCAP/lab.py",
+      "bytes": 687,
+      "sha256": "56261c8fea00ef7a04e4c4e16dc3f94227f49debc6104fa213bef9b3f6952aad"
+    },
+    {
+      "path": "KappaNet_PCAP/process.py",
+      "bytes": 4610,
+      "sha256": "340d093a6ca548c44c5431124ecc119ba605d62dab59be1b44a607d7e6cecb9f"
+    },
+    {
+      "path": "KappaNet_PCAP/report.py",
+      "bytes": 3631,
+      "sha256": "be18cada292571e7b278227bdc92f8dd49145d67110320e5ac534513e7162a12"
+    },
+    {
+      "path": "KappaNet_PCAP/requirements.txt",
+      "bytes": 84,
+      "sha256": "674546453c7ac7c1858c92d5b647344495101533a684b7846f2c4f82b5ad7375"
+    },
+    {
+      "path": "KappaNet_PCAP/run_part2.py",
+      "bytes": 6442,
+      "sha256": "fe273a01c8d8788730747c51ec1abf16b952922c6788b831aa2adca1d0b9a737"
+    },
+    {
+      "path": "KappaNet_PCAP/score.py",
+      "bytes": 2860,
+      "sha256": "73e61cb79bc96fe659b1775e0e83372b625b925b701aadf2a0d7dafad2e1de30"
+    },
+    {
+      "path": "KappaNet_PCAP/service.py",
+      "bytes": 1085,
+      "sha256": "58738689fe70b69f53d5f47fe2cabd3991fb667fedd2b058e7be3f1b0824693e"
+    },
+    {
+      "path": "KappaNet_PCAP/traffic.py",
+      "bytes": 3556,
+      "sha256": "2569e914fadb53428c0342d2de55c1071138ad416e4cf9f656044178b41f56e3"
+    },
+    {
+      "path": "KappaNet_PCAP/train.py",
+      "bytes": 6734,
+      "sha256": "fe9aaf504ba65f0198cc65814d5b22245016531787110d295d4758479c03b71c"
+    },
+    {
+      "path": "KappaNet_Phase2/GUIDE.md",
+      "bytes": 4716,
+      "sha256": "e63d57d0193d76e698a5f26a20014a9d871d44366013dad60e55dbd13ad039bf"
+    },
+    {
+      "path": "KappaNet_Phase2/KappaNet_Phase2.zip",
+      "bytes": 7704,
+      "sha256": "d5a58968f91ce5f9a16c0338aacc40f731d63489396d832e69b80eec4b262354"
+    },
+    {
+      "path": "KappaNet_Phase2/KappaNet_phase2_results.zip",
+      "bytes": 3606,
+      "sha256": "53e3c4e0bd32e4066184bb028d3eea8f8755365395cedeb5c3d0dad5f8d34425"
+    },
+    {
+      "path": "KappaNet_Phase2/Phase2.ipynb",
+      "bytes": 17285,
+      "sha256": "09c4418a19df80399e0e11e4e6e972738cd1f919a517288aad51841a318ae473",
+      "repository_sha256": "3ead737e48d82fc75ab12b762a488deee54cfb27a9face58e26b04da15f73b90",
+      "local_original_copy": ".local-artifacts/repository-preparation/KappaNet_Phase2/Phase2.ipynb",
+      "preparation": "Removed outputs and execution/user metadata; cell sources unchanged."
+    },
+    {
+      "path": "KappaNet_Phase2/analyze.py",
+      "bytes": 6309,
+      "sha256": "88d8b82571606b0bad7174be69e1ec84837638f90abbacbfa313e2eef696d6b0"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/collection.txt",
+      "bytes": 257,
+      "sha256": "8bf44212b469704a366699fbcf2e03f0d5884503346c9f28b3e193a38c982ab9"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/test_5.log",
+      "bytes": 168,
+      "sha256": "12e0c4081f45b9160e2081973da06a6b2eb6ba5ba7a3d143769c79d09f3558b0"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/test_5.pcap",
+      "bytes": 19943,
+      "sha256": "a6fa32eeda00df6a7ccc4eb146fccb0487ffd295bb27987ba664b6794abdb362"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/test_6.log",
+      "bytes": 168,
+      "sha256": "38f11f4753cd8c9f3fdf11d7089f4cce97a0129e95a02d5161e0e6fb5e5824fd"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/test_6.pcap",
+      "bytes": 15621,
+      "sha256": "c1f587fff4c944c68f5f77ffef594b647c0c53964381b4632d51a43549f4cfbb"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/test_7.log",
+      "bytes": 168,
+      "sha256": "dc486125ad4b13fe331720858afbcb969e38d8f09335d263cced42c4da321ef7"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/test_7.pcap",
+      "bytes": 17781,
+      "sha256": "f8d4ca81317d0f4f5c32515bfe82de2e97f4874bfafce31c3d629c382a6a726f"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/train_0.log",
+      "bytes": 168,
+      "sha256": "dc486125ad4b13fe331720858afbcb969e38d8f09335d263cced42c4da321ef7"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/train_0.pcap",
+      "bytes": 17782,
+      "sha256": "aa510aeff5774e0e52b35ad6dff9085c53bd6ac18b38d87be43d7c20344f764a"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/train_1.log",
+      "bytes": 168,
+      "sha256": "38f11f4753cd8c9f3fdf11d7089f4cce97a0129e95a02d5161e0e6fb5e5824fd"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/train_1.pcap",
+      "bytes": 15620,
+      "sha256": "5971178b51069f9f2fbcf92b3617afc19eca5c81586aeccb5f9fb1aa6455e6a1"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/train_2.log",
+      "bytes": 168,
+      "sha256": "8f4af5c10a21eb1d9f54d8d195d90374a8cdcb2242fa44f365d6df5864695992"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/train_2.pcap",
+      "bytes": 16701,
+      "sha256": "243125e8317548de5800d67853181e1e7b5697a59cae37d556130c02de49e02e"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/val_3.log",
+      "bytes": 168,
+      "sha256": "e2b44c57ee6139afdb27ba5a9ea61ffc911fd12bc77250a6c64f536757d02b54"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/val_3.pcap",
+      "bytes": 15980,
+      "sha256": "5e488e00d85d4b59c12d207a54ad4e2d32a2d7f955bdf68ef406009bca087392"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/val_4.log",
+      "bytes": 168,
+      "sha256": "ba9c0eba761caff9bc7f9ca2243f3d2b0955ef409724f23999f87e159e78c9bf"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2/val_4.pcap",
+      "bytes": 14539,
+      "sha256": "bf94a779324238929d90960aa86ebeb9244c7b055b1007d87a557f2da06c1d4f"
+    },
+    {
+      "path": "KappaNet_Phase2/captures_phase2.zip",
+      "bytes": 50071,
+      "sha256": "24b7c9be3033a9437ac8c884ca6cee062e25ad77b660b71d271f923c2a9441fa"
+    },
+    {
+      "path": "KappaNet_Phase2/collect.sh",
+      "bytes": 1700,
+      "sha256": "9abd7e34cc52e10fe2d61d99d7172faa0e81915f22a44cabbb95d48c06e7205d"
+    },
+    {
+      "path": "KappaNet_Phase2/sender.py",
+      "bytes": 2079,
+      "sha256": "df03f237602dffcd57dcfe268e90610cd5e994d5a6f3be53dfe49a2b15cc75dd"
+    },
+    {
+      "path": "KappaNet_Phase2/windows_smoke_test.csv",
+      "bytes": 336,
+      "sha256": "de93ca3b225494a519bb9895ca15115c563ba4f180640f8b533b4bbdee118be3"
+    },
+    {
+      "path": "KappaNet_Phase3/GUIDE.md",
+      "bytes": 11040,
+      "sha256": "a421199ab00eeadeb5355e2ecb471aceceddf6bdf4e31193d1c6ff48649a7cf1"
+    },
+    {
+      "path": "KappaNet_Phase3/KappaNet_Phase3.zip",
+      "bytes": 17036,
+      "sha256": "5608c6e7469ad605c545215954f40b5b5630fe3d0bb46df02c5091f46f4f3c27"
+    },
+    {
+      "path": "KappaNet_Phase3/KappaNet_phase3_development_results/bundle.joblib",
+      "bytes": 805372,
+      "sha256": "bd75a828f11cbcd422f6126d448322a12db172c4b4e912ff4795ef5e70532d18"
+    },
+    {
+      "path": "KappaNet_Phase3/KappaNet_phase3_development_results/metadata.json",
+      "bytes": 703,
+      "sha256": "2c10a4820cdc85020c80dbdec311e4bcc466370f28cda8c9fb2e71287e7d446c"
+    },
+    {
+      "path": "KappaNet_Phase3/KappaNet_phase3_development_results/metrics.csv",
+      "bytes": 4013,
+      "sha256": "8bd42e6dd731ce0e049848fa5836338f4e5f5e67859928f9850b0e30ce534477"
+    },
+    {
+      "path": "KappaNet_Phase3/KappaNet_phase3_development_results/predictions.csv",
+      "bytes": 12484,
+      "sha256": "c0b64c76b9d0493ea1a31226609a1242b83ffb5fb9320f6d9ca7f61df1ae2888"
+    },
+    {
+      "path": "KappaNet_Phase3/KappaNet_phase3_development_results/windows.csv",
+      "bytes": 16620,
+      "sha256": "efbbeee07e546b4044e9269e09a3c1e6d90c88475efa515754cedd4b727ef39f"
+    },
+    {
+      "path": "KappaNet_Phase3/KappaNet_phase3_development_results.zip",
+      "bytes": 155655,
+      "sha256": "562fef0b3ffe3202cf129ff01c0c1679afe4fbcf725f33ec4ebc93bc858789a6"
+    },
+    {
+      "path": "KappaNet_Phase3/Phase3.ipynb",
+      "bytes": 24757,
+      "sha256": "88d30512a35d842fbf34065f269eb1e99499e30db532cb2cf6de4facb142fe90",
+      "repository_sha256": "e32d92002b7baf1e4907c6d5d8bf86813fa95e695111eefd4259de11ef43332e",
+      "local_original_copy": ".local-artifacts/repository-preparation/KappaNet_Phase3/Phase3.ipynb",
+      "preparation": "Removed outputs and execution/user metadata; cell sources unchanged."
+    },
+    {
+      "path": "KappaNet_Phase3/analyze.py",
+      "bytes": 6957,
+      "sha256": "3a7f286f275fba4ccb6795c262fc9ec46d7fa3dab3a35e651ab99b6bd301d595"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/collection.txt",
+      "bytes": 255,
+      "sha256": "4429d776a169ad564767a4919345e2014c4045af1acb29fff83bda53f387586d"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/stage.txt",
+      "bytes": 12,
+      "sha256": "69dced1fc82b64513842ce628727ee18744ebe7cecbd16ed47c753b76873f9be"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/test_5.log",
+      "bytes": 168,
+      "sha256": "3d0f4952ee0bea2e39241b1a62cdb1dbb6e6a040def808adc0170ed055ab3718"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/test_5.pcap",
+      "bytes": 21627,
+      "sha256": "4bb326042c819fdd97bc7a31515d1307f170f5ff5b08ae030a8c656829578ca6"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/test_6.log",
+      "bytes": 168,
+      "sha256": "67bd1c0d64c9c57be767747acf6b3c86f47700713dcbc9b03fd1cd6c17bf6d79"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/test_6.pcap",
+      "bytes": 19827,
+      "sha256": "b7cfc3e5ef435338e3c301d328fd8b177350aec9f051bcc31c6c827bfde6e119"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/test_7.log",
+      "bytes": 168,
+      "sha256": "5db005fc293ea047f963efe594e1d51ffbfa0276e4760c7a868b0f4dfe7bd26a"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/test_7.pcap",
+      "bytes": 20546,
+      "sha256": "ce5c0f8e9870869ad42497a5e80e24a635f36a148552281794f74ad282120357"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/train_0.log",
+      "bytes": 168,
+      "sha256": "2a34d411006a9e6bdaf3d189a9cba81046df34d4be9258de489d801649a2dccd"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/train_0.pcap",
+      "bytes": 22706,
+      "sha256": "0fbcf04b604f6d70cf9ee5876a1933c560f455101e9185c7c680f7817a2fce48"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/train_1.log",
+      "bytes": 168,
+      "sha256": "dda539dbf43658313014f4467d306c5d362070880ede1e88e08014a806bf8eac"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/train_1.pcap",
+      "bytes": 24150,
+      "sha256": "2922bacf7912c70eb47b0d90a6fd3ce629168e58bb4ec11643d7986e13721926"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/train_2.log",
+      "bytes": 168,
+      "sha256": "735326b26d2e41e21d20fe01d6bd4b9aa0c6d9606e24d02449bee2f471cd6fce"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/train_2.pcap",
+      "bytes": 19104,
+      "sha256": "bdc35f869cfd9cf55104c63055f76c5a9e33dd40a2a763bf8adbbd1ebae5a75e"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/val_3.log",
+      "bytes": 168,
+      "sha256": "67bd1c0d64c9c57be767747acf6b3c86f47700713dcbc9b03fd1cd6c17bf6d79"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/val_3.pcap",
+      "bytes": 19827,
+      "sha256": "74cc6acd8e46e10e25eaed3eeba691fbcb3c502e1178da635c9cb255b2f9677e"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/val_4.log",
+      "bytes": 168,
+      "sha256": "16a058f03ff0dcac625d099c8b225c36cccccbf0443f56fb36fe56fa6edcde85"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3/val_4.pcap",
+      "bytes": 21988,
+      "sha256": "a525e46f85e38e88d01435b332060f7ae71d29f81f77b909222fb040c6890540"
+    },
+    {
+      "path": "KappaNet_Phase3/captures_phase3.zip",
+      "bytes": 62601,
+      "sha256": "55417487f8c8747566b010c4d71ae01603b2c4530b10298c40d3588b9b32b693"
+    },
+    {
+      "path": "KappaNet_Phase3/collect.sh",
+      "bytes": 1954,
+      "sha256": "2557669b275fa5c8d56439196808bd2f55662a0f34ddebfe0b5d3c5d31125591"
+    },
+    {
+      "path": "KappaNet_Phase3/confirmation/analyze.py",
+      "bytes": 6793,
+      "sha256": "e4da00ddcb3ead70eb7d9948212a6cb1358cf7dec544c999a02684dfd1883ce5"
+    },
+    {
+      "path": "KappaNet_Phase3/confirmation/collect.sh",
+      "bytes": 1700,
+      "sha256": "9abd7e34cc52e10fe2d61d99d7172faa0e81915f22a44cabbb95d48c06e7205d"
+    },
+    {
+      "path": "KappaNet_Phase3/confirmation/sender.py",
+      "bytes": 2079,
+      "sha256": "df03f237602dffcd57dcfe268e90610cd5e994d5a6f3be53dfe49a2b15cc75dd"
+    },
+    {
+      "path": "KappaNet_Phase3/extract.py",
+      "bytes": 3281,
+      "sha256": "3f6139bdfd85057d2094b50ad1a6cc679f69f2b0302a7e20a1ff1aba5a0d4d99"
+    },
+    {
+      "path": "KappaNet_Phase3/requirements.txt",
+      "bytes": 40,
+      "sha256": "b6b46f365782009ca2da28f008b2fdd293ce12daf7458c4440df017f93e1e648"
+    },
+    {
+      "path": "KappaNet_Phase3/sender.py",
+      "bytes": 2956,
+      "sha256": "94416c77668d74cad3b6268b912345701a7e2bb7b7365c84ecec2fc9b118f7bb"
+    },
+    {
+      "path": "Phase 3 challenge/KappaNet_phase3_challenge_results/metadata.json",
+      "bytes": 788,
+      "sha256": "a4ab5d5d3d2bac72e0f1765af77718a2791b37d9bbbed24676cb812cd7c483b5"
+    },
+    {
+      "path": "Phase 3 challenge/KappaNet_phase3_challenge_results/metrics.csv",
+      "bytes": 5116,
+      "sha256": "20e85ca616b6fc34ef2e9794b954af2eb80dee2ceb58aa2aabf994d240087cb8"
+    },
+    {
+      "path": "Phase 3 challenge/KappaNet_phase3_challenge_results/predictions.csv",
+      "bytes": 29288,
+      "sha256": "aa2cec7f0d7b0b19ea5b46919347efbf787e15450cb7d0ca7771d380872a01da"
+    },
+    {
+      "path": "Phase 3 challenge/KappaNet_phase3_challenge_results/windows.csv",
+      "bytes": 15856,
+      "sha256": "3595fd4f8807c2bd8034ae2d73bd588e8f38d13af0f1c154fb1b47c3c46027d2"
+    },
+    {
+      "path": "Phase 3 challenge/KappaNet_phase3_challenge_results.zip",
+      "bytes": 15114,
+      "sha256": "22feb8f5567d262608be8471e9dc00ab927c47fa43243877c3044126a702c6ac"
+    },
+    {
+      "path": "Phase 3 challenge/captures_phase3.zip",
+      "bytes": 49230,
+      "sha256": "d17b1401a8fa977ced8340bd19b5d337c09da05ae4464da60f13ed195cdcf0b2"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 205,
+      "sha256": "d3de658f779fecae6f907f013db7644d972144baca7964b3f535ac05820663b1",
+      "repository_sha256": "29f5a0de02d8cd58ef5be6a586737174761770a2279415fca653237b2d226f84",
+      "local_original_copy": ".local-artifacts/repository-preparation/pyproject.toml",
+      "preparation": "Pinned reproduced offline analysis dependencies and removed unused Keras requirement."
+    },
+    {
+      "path": "src/KappaNet/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/KappaNet/dataset.py",
+      "bytes": 8158,
+      "sha256": "f5d8cd5146731d1f4ee2bd95e358398e6bc1c4681fa0e665229837fae01b98d3"
+    },
+    {
+      "path": "src/KappaNet/features.py",
+      "bytes": 2954,
+      "sha256": "c21c643ecd7c9be8041ce042fcf73082e9b185e77ab7cbedd031d9474955d1d7"
+    },
+    {
+      "path": "src/KappaNet/load_data.py",
+      "bytes": 6191,
+      "sha256": "18a08ac90985e0dc740a4e1593cde175ddc73e39c2974e9c74ee9447fcec1851"
+    },
+    {
+      "path": "tests/collector.bt",
+      "bytes": 391,
+      "sha256": "81e8867da95696eea139195bbfcfc63cc99cf943ae19ea8fc446abb21242a6b8"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Markdown trailing spaces encode intentional hard line breaks in the reports.
+*.md whitespace=-blank-at-eol
+
+# Preserve exported scientific evidence bytes, including original CRLF endings.
+*.csv -text whitespace=cr-at-eol
+
+# Preserve the historical extractor byte-for-byte for its recorded script hash.
+KappaNet_Phase3/extract.py whitespace=-blank-at-eof
