@@ -1,6 +1,6 @@
 # CICIDS2017 strict day-held-out methodology
 
-Data: local copies of the CICIDS2017 machine-learning CSVs. Official description and attack schedule: https://www.unb.ca/cic/datasets/ids-2017.html . Supplied feature CSVs are used directly; the VM extractor's version and known quirks are not assumed to describe these original features.
+Data: local copies of the CICIDS2017 machine-learning CSVs. Official description and attack schedule: https://www.unb.ca/cic/datasets/ids-2017.html . Supplied feature CSVs are used directly. New VM extraction uses the [pinned original Java implementation](cicflowmeter.md); equivalence to these published CSV values still requires validation. Java V4 header aliases are accepted, and identifiers are discarded before numeric parsing.
 
 Sources are hashed and sorted chronologically. Header normalization removes whitespace/punctuation. Duplicate Fwd Header Length columns must match in every chunk, otherwise preparation stops; the second is dropped. Explicit mappings repair the three Web Attack separator variants while preserving original-to-normalized label provenance. Destination port and any supplied address, protocol, timestamp, flow ID or source-port identifiers are excluded. The remaining 76 measurements are parsed numerically; infinities become missing values. Signed zero/missing representations are canonicalized for SHA256 feature-vector hashing. Missing labels are excluded.
 

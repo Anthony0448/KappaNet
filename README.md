@@ -1,6 +1,11 @@
 # KappaNet: CICIDS2017 supervised Random Forest
 
-The current milestone is local offline training on the existing CICIDS2017 CSVs. **VM work is postponed.** No capture, network access, root access, or new CICFlowMeter extraction is required: these CSVs already contain labeled flow features.
+The model workflow trains offline on the existing CICIDS2017 CSVs. VM traffic
+collection is a separate testing workflow. New PCAP extraction uses the **original
+Java [ahlashkari/CICFlowMeter](https://github.com/ahlashkari/CICFlowMeter)**, pinned
+to a source commit; the similarly named Python package has been removed.
+See [Java extractor setup and pilot validation](docs/cicflowmeter.md) before
+collecting a VM test dataset. Existing CICIDS2017 CSV training needs no extractor.
 
 Two separate protocols are available for binary (`BENIGN` / `ATTACK`) and multiclass models. The **closed-set experiment below** gives each evaluated category training examples and measures within-dataset classification. The preserved **day-held-out baseline** trains Monday–Wednesday, validates Thursday and tests Friday, so its held-out attack families are unseen. These tasks must not be ranked as directly comparable results. See [day-held-out methodology](docs/cicids.md) and [closed-set results](docs/cicids_closedset_results.md).
 
@@ -101,7 +106,7 @@ Tests: `uv run --frozen pytest -q`; static checks: `uv run --frozen ruff check .
 
 ## Preserved work
 
-The [historical experiment report](KappaNet_Experiment_Report_1.md), [baseline registry](baselines/README.md), VM scripts and previous dataset utilities remain preserved. The [manual VM workflow](docs/vm_workflow.md) is deferred. Do not feed VM datasets into the CIC-specific model without verifying feature definitions, units and ordered schema. No equivalence between lab scenarios and CIC attack categories is assumed.
+The [historical experiment report](KappaNet_Experiment_Report_1.md), [baseline registry](baselines/README.md), VM scripts and previous dataset utilities remain preserved. The [manual VM workflow](docs/vm_workflow.md) describes the separate lab window experiment; [Java extraction](docs/cicflowmeter.md) produces flow records for testing the saved CICIDS models. Do not feed VM datasets into the CIC-specific model without verifying feature definitions, units and ordered schema. No equivalence between lab scenarios and CIC attack categories is assumed.
 
 Pilot artifacts under `data/cicids`, `models/cicids_binary`, `models/cicids_multiclass` and corresponding results are superseded: their global label-conflict audit could let later labels affect training exclusions. Only the `strict` paths above are the final pipeline. No hyperparameters were selected using pilot scores; final defaults remain fixed at 200 trees.
 

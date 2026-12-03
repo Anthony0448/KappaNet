@@ -9,10 +9,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lab.common import versions
+from lab.extraction import extractor_command
 
 result = versions()
+try:
+    java_command, installation = extractor_command()
+    result["cicflowmeter_java"] = installation
+except (ValueError, OSError) as error:
+    result["cicflowmeter_java"] = {"error": str(error)}
+    java_command = ["java"]
 for name, command in {
     "kernel": ["uname", "-a"],
+    "java": [java_command[0], "-version"],
     "tcpdump_libpcap": ["tcpdump", "--version"],
     "dependencies": [sys.executable, "-m", "pip", "check"],
 }.items():

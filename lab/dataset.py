@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from lab.common import LABELS, ROOT, cli_entry, digest, epoch, save_json
-from lab.extraction import EXTRACTOR_VERSION, IDENTIFIERS, read_features
+from lab.extraction import CONTRACT, IDENTIFIERS, TIMESTAMP_FORMAT, read_features
 from lab.schema import MEASUREMENTS
 
 META = {"experiment_id", "scenario", "label"}
@@ -32,9 +32,7 @@ def flow_tuple(row: dict) -> tuple:
     )
 
 
-def label_flow(
-    row: dict, manifest: dict, *, swapped_ip_fields: bool = False
-) -> tuple[str | None, str]:
+def label_flow(row: dict, manifest: dict) -> tuple[str | None, str]:
     if manifest.get("status") != "completed":
         return None, "failed_experiment"
     traffic = manifest["traffic"]
@@ -44,10 +42,6 @@ def label_flow(
     if scenario not in LABELS or traffic["label"] != LABELS[scenario]:
         raise ValueError("Manifest scenario/label mismatch")
     observed = flow_tuple(row)
-    if swapped_ip_fields:
-        # Upstream 0.4.0 exports reversed IP fields with unswapped ports.
-        # Correct only tuple interpretation for labeling; preserve raw measurements.
-        observed = (observed[2], observed[1], observed[0], observed[3], observed[4])
     reverse = (observed[2], observed[3], observed[0], observed[1], observed[4])
     candidates = []
     for operation in traffic["operations"]:
@@ -59,12 +53,12 @@ def label_flow(
     if not candidates:
         return None, "unmatched_endpoints_ports_or_journal"
     timestamp = pd.to_datetime(
-        row["timestamp"], format="%Y-%m-%d %H:%M:%S", utc=True, errors="raise"
+        row["timestamp"], format=TIMESTAMP_FORMAT, utc=True, errors="raise"
     )
     if pd.isna(timestamp):
         return None, "missing_timestamp"
     start = timestamp.timestamp()
-    end = start + float(row["flow_duration"]) + 1.0  # unknown subsecond offset
+    end = start + float(row["flow_duration"]) / 1_000_000 + 1.0  # unknown subsecond offset
     tolerance = manifest["configuration"]["experiment"]["clock_tolerance_seconds"]
     if start - tolerance < epoch(traffic["start"]) or end + tolerance > epoch(traffic["end"]):
         return None, "scenario_boundary_ambiguous"
@@ -153,14 +147,7 @@ def build_dataset(manifests: Path, features: Path, output: Path) -> dict:
         feature_path = features / (Path(capture).stem + ".csv")
         extraction_path = feature_path.with_suffix(".extraction.json")
         extraction = json.loads(extraction_path.read_text())
-        if (
-            extraction["implementation"] != "hieulw/cicflowmeter"
-            or extraction["version"] != EXTRACTOR_VERSION
-            or extraction["duration_unit"] != "seconds"
-            or extraction["timestamp_timezone"] != "UTC"
-            or extraction["timestamp_precision_seconds"] != 1
-            or extraction["ip_field_semantics"] != "swapped_ips_relative_to_ports"
-        ):
+        if any(extraction.get(key) != value for key, value in CONTRACT.items()):
             raise ValueError("Unsupported extraction contract")
         if extraction["pcap"]["sha256"] != manifest["pcap_validation"]["sha256"] or extraction[
             "output_sha256"
@@ -173,7 +160,7 @@ def build_dataset(manifests: Path, features: Path, output: Path) -> dict:
         elif measurements != reference:
             raise ValueError("Feature schema differs across experiments")
         for index, row in enumerate(frame.to_dict("records")):
-            label, reason = label_flow(row, manifest, swapped_ip_fields=True)
+            label, reason = label_flow(row, manifest)
             if label is None:
                 quarantine.append({"experiment_id": experiment_id, "row": index, "reason": reason})
             else:

@@ -8,7 +8,6 @@ import hashlib
 import json
 import logging
 import os
-import re
 import time
 from pathlib import Path
 
@@ -21,6 +20,7 @@ from sklearn.pipeline import Pipeline
 
 from lab.common import ROOT, cli_entry, digest, save_json, utc_now, versions
 from lab.learning import metrics
+from lab.schema import cic_column
 
 DAYS = {
     "Monday": "train",
@@ -41,7 +41,7 @@ DROP = {
 
 
 def column_name(value: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "_", value.strip().lower()).strip("_")
+    return cic_column(value)
 
 
 def clean_label(value: str) -> str:
@@ -78,7 +78,7 @@ def read_chunks(path: Path, require_label: bool = True):
     ):
         selected = {}
         for index, name in enumerate(headers):
-            if name == "label":
+            if name == "label" or name in DROP:
                 continue
             numeric = pd.to_numeric(frame[index], errors="raise")
             if name in selected:

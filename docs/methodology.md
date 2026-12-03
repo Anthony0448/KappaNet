@@ -8,7 +8,15 @@ Primary observations are complete nonoverlapping ten-second intervals anchored a
 
 Offline Scapy readers/writers partition already captured traffic; tcpdump remains the recording tool. CICFlowMeter processes each window independently. Cross-boundary flows become bounded fragments: their statistics do not describe complete session flows. Each numerical CIC field is aggregated by sum/mean/std/min/max plus flow count; undefined std is missing. Raw window CSVs are retained. No flow or window duplication across representations is used as independent evidence.
 
-Pinned hieulw/cicflowmeter 0.4.0 has locally verified reversed IP fields relative to ports and an initial-packet double count. Raw numerical values remain unchanged. Packet-based temporal measurements are independent of these upstream biases; report the biases alongside CIC-derived results. Timing units and feature definitions are not assumed equivalent to CICIDS2017.
+Extraction uses the original Java ahlashkari/CICFlowMeter at the commit pinned in
+[the extractor guide](cicflowmeter.md). Raw Java CSVs and provenance are retained;
+explicit aliases map its 76 numerical feature headers to the trained CICIDS schema.
+Numerical measurements stay in upstream units, including microseconds for duration
+and IAT. The flow labeler converts duration only for journal time comparisons.
+Java IP fields are paired normally with ports; the removed Python implementation's
+IP workaround is no longer applied. Historical Python-derived outputs are a
+separate extraction contract and must not be mixed with Java outputs. Matching
+headers do not establish numerical equivalence to the CICIDS2017 release.
 
 Temporal SYN total counts retransmissions; connection count is unique observed source/destination port tuples within the VM pair. Peak counts use aligned one-second bins within each window. IAT mean/std use all selected packets in timestamp order, population std. Completion ratio counts tuples with observed SYN, SYN-ACK and subsequent forward ACK without SYN/RST within that window. Cross-boundary handshakes are incomplete observations. SYN-to-ACK ratio uses forward SYN packets divided by unique observed SYN-ACK tuples. RST frequency is RST packets/all packets. Direction ratio is forward/backward packets. Peak-to-average uses maximum one-second all-packet count divided by packets/10. Zero denominators return zero; missing evidence is not proof of failed applications.
 

@@ -137,7 +137,7 @@ def digest(path: Path) -> str:
 
 def versions() -> dict:
     result = {"python": platform.python_version(), "platform": platform.platform()}
-    for name in ("cicflowmeter", "numpy", "pandas", "scikit-learn", "joblib"):
+    for name in ("numpy", "pandas", "scikit-learn", "joblib"):
         try:
             result[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:

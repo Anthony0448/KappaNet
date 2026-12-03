@@ -9,3 +9,5 @@ A temporary NAT adapter is permitted only for installing dependencies and synchr
 Install/copy instructions and exact commands are in the root README and each VM README. `--install` uses apt and pip; `--configure` refreshes root-owned capture code/config without downloading; `--check` verifies local network and peer ping. No SSH keys, SSH server or password automation are needed. Historical SSH config fields are unused. The root capture directory is group-readable by the account running setup; use a dedicated lab account.
 
 Ubuntu Python and package compatibility must be verified on your VMs using setup and `scripts/environment_check.py`; Python 3.12–3.14 is supported by project metadata. Actual Ubuntu execution is pending, so compatibility is not claimed from macOS tests. Do not change system Python or silently upgrade pinned packages to hide failures.
+
+For offline feature extraction, separately install the [original Java CICFlowMeter](cicflowmeter.md) on Linux x86_64. The VM Python installer handles capture/generation dependencies; it does not install Java or a Python CICFlowMeter substitute.

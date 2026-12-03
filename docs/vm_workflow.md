@@ -95,6 +95,11 @@ From VM2 copy `/var/lib/kappanet/captures/<scenario>_<id>.pcap` to `data/pcaps/`
 
 ## Offline features, datasets and Random Forest
 
+First install the [original Java CICFlowMeter](cicflowmeter.md) on a Linux x86_64
+extraction machine. The Python/PyPI namesake is removed. This section trains
+separate **window-based lab models**; to test the saved CICIDS2017 flow models,
+follow the flow extraction and prediction instructions in that Java guide instead.
+
 Run on VM2 or an offline host with the dependencies and tcpdump/libpcap installed:
 
 ```bash
@@ -125,7 +130,7 @@ The preserved flow-level builder (`processing/build_flow_dataset.py`) and origin
 
 ## Quality and remaining validation
 
-Read [methodology](methodology.md). CICFlowMeter 0.4.0 has verified upstream reversed-IP and initial-packet-double-count quirks. Raw features are preserved and those biases must accompany any research report. No compatibility with CICIDS2017 is claimed.
+Read [methodology](methodology.md). Extraction now uses the pinned original Java implementation and preserves raw CSVs. Its header mapping does not certify numerical equivalence to the published CICIDS2017 features. Old Python-derived datasets and window models must be regenerated into fresh paths.
 
 Local tests use clearly identified synthetic fixtures and a real loopback HTTP service; no VM was accessed and no live SYN probe was sent. Run `uv sync --frozen --python 3.13` then `uv run --frozen pytest -q` for developer tests. Record actual Ubuntu environment checks, packet drops, excluded windows and run counts before interpreting results.
 

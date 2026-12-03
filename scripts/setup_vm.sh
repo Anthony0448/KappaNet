@@ -21,6 +21,7 @@ if [[ "$MODE" == --install ]]; then
   python3 -m venv "$ROOT/.venv"
   "$ROOT/.venv/bin/python" -m pip install --requirement "$ROOT/requirements.txt"
   mkdir -p data/{pcaps,manifests,features,processed} models results runtime
+  echo "Offline extraction uses original Java CICFlowMeter; see docs/cicflowmeter.md for its separate install."
 fi
 if [[ "$MODE" != --check ]]; then
   if [[ "$ROLE" == victim ]]; then
