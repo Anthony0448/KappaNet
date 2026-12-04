@@ -7,6 +7,9 @@ to a source commit; the similarly named Python package has been removed.
 See [Java extractor setup and pilot validation](docs/cicflowmeter.md) before
 collecting a VM test dataset. Existing CICIDS2017 CSV training needs no extractor.
 
+The [Phase 4 native replay pilot](docs/phase4_native_pilot.md) documents the verified
+VM PCAP comparison and the command to reproduce it with both frozen models.
+
 Two separate protocols are available for binary (`BENIGN` / `ATTACK`) and multiclass models. The **closed-set experiment below** gives each evaluated category training examples and measures within-dataset classification. The preserved **day-held-out baseline** trains Monday–Wednesday, validates Thursday and tests Friday, so its held-out attack families are unseen. These tasks must not be ranked as directly comparable results. See [day-held-out methodology](docs/cicids.md) and [closed-set results](docs/cicids_closedset_results.md).
 
 Actual executed results and limitations: [CICIDS results](docs/cicids_results.md).
