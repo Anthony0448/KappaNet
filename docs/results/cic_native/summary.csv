@@ -1,0 +1,7 @@
+session,mac_flow_rows,native_flow_rows,paired_rows,mac_unmatched,native_unmatched,rows_exactly_equal,rows_with_all_76_matching,binary_prediction_disagreements,binary_native_alerts,binary_mac_alerts,multiclass_prediction_disagreements,multiclass_native_alerts,multiclass_mac_alerts
+overall,2893,2893,2893,0,0,1031,2893,0,2,2,0,1,1
+challenge_0,581,581,581,0,0,207,581,0,2,2,0,1,1
+challenge_1,577,577,577,0,0,214,577,0,0,0,0,0,0
+challenge_2,576,576,576,0,0,192,576,0,0,0,0,0,0
+challenge_3,579,579,579,0,0,217,579,0,0,0,0,0,0
+challenge_4,580,580,580,0,0,201,580,0,0,0,0,0,0

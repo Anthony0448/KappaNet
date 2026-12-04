@@ -19,6 +19,8 @@ Native Java CICFlowMeter accounted for 14,502 filtered TCP packets with zero dis
 
 This pilot measures benign false alarms on one lab workload. It leaves attack recall and feature-value parity with the original CICIDS2017 training export open.
 
+[Replay summary](results/cic_native/summary.csv) · [Feature comparison](results/cic_native/feature_comparison.csv) · [Provenance](results/cic_native/comparison_metadata.json) · [Completed report](../KappaNet_Experiment_Report.md)
+
 ## Reproduce on x86-64 Linux
 
 Follow [the Java setup guide](cicflowmeter.md), then use the original Phase 4 challenge ZIP and the `mac/` directory from the companion `CIC_Native_Replay.zip`. That directory contains `metadata.json`, `normalized_flows.csv`, and `phase4_predictions.csv`. Run from this repository with the locked Python environment active:
