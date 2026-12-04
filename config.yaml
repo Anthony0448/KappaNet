@@ -1,0 +1,26 @@
+lab:
+  subnet: 192.168.56.0/24
+  generator_ip: 192.168.56.10
+  victim_ip: 192.168.56.20
+  isolation_confirmed: false  # Set true AFTER checking hypervisor adapters manually.
+http:
+  port: 8000
+  paths: [/, /small, /medium, /health, /file]
+ssh:
+  user: lab
+  key: ~/.ssh/kappanet_lab
+  remote_root: /home/lab/KappaNet
+  known_hosts: ~/.ssh/known_hosts
+traffic:
+  duration: 30
+  max_requests: 100
+  max_connections: 2
+  rate: 5
+  seed: 42
+  scan_ports: [8000, 8001, 8002, 8080, 8443]
+capture:
+  max_seconds: 150
+  max_mb: 32
+experiment:
+  cooldown: 5
+  clock_tolerance_seconds: 0.25
