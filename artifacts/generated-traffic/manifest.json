@@ -1,0 +1,52 @@
+{
+  "captures": [
+    {
+      "path": "artifacts/generated-traffic/local-windows/phase-01/baseline/captures.zip",
+      "bytes": 383623,
+      "sha256": "0e85ef892220e63c526182261fe4199b8299bc5a722cb1b263f142fc9bd7eb55",
+      "pcap_count": 4,
+      "packet_count": 14318,
+      "notes": "Four ordinary and burst baseline sessions; inbound capture."
+    },
+    {
+      "path": "artifacts/generated-traffic/local-windows/phase-02/development/captures_phase2.zip",
+      "bytes": 50071,
+      "sha256": "24b7c9be3033a9437ac8c884ca6cee062e25ad77b660b71d271f923c2a9441fa",
+      "pcap_count": 8,
+      "packet_count": 1508,
+      "notes": "Three training, two calibration, and three test sessions; inbound capture."
+    },
+    {
+      "path": "artifacts/generated-traffic/local-windows/phase-03/development/captures_phase3.zip",
+      "bytes": 62601,
+      "sha256": "55417487f8c8747566b010c4d71ae01603b2c4530b10298c40d3588b9b32b693",
+      "pcap_count": 8,
+      "packet_count": 1908,
+      "notes": "Three training, two calibration, and three test sessions; inbound SYNs and markers."
+    },
+    {
+      "path": "artifacts/generated-traffic/local-windows/phase-03/challenge/captures_phase3.zip",
+      "bytes": 49230,
+      "sha256": "d17b1401a8fa977ced8340bd19b5d337c09da05ae4464da60f13ed195cdcf0b2",
+      "pcap_count": 5,
+      "packet_count": 1517,
+      "notes": "Five frozen-model challenge sessions; inbound SYNs and markers."
+    },
+    {
+      "path": "artifacts/generated-traffic/local-windows/phase-04/challenge/captures_phase4.zip",
+      "bytes": 448500,
+      "sha256": "c267199449eaf5c53051bb94cb33b469414ccb9fac42608a04f2ac7a3650faa2",
+      "pcap_count": 5,
+      "packet_count": 14627,
+      "notes": "Five frozen-model challenge sessions; bidirectional TCP and UDP schedule markers. The CIC pilot excluded the markers."
+    },
+    {
+      "path": "artifacts/generated-traffic/cic-flow/benign-http-smoke/capture.zip",
+      "bytes": 4803,
+      "sha256": "3eaf760866007f17ec2a5facefca74473ce983231f37668d923626732c29ef54",
+      "pcap_count": 1,
+      "packet_count": 120,
+      "notes": "One bidirectional TCP session with 12 benign HTTP requests."
+    }
+  ]
+}

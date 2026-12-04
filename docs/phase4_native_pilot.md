@@ -23,7 +23,7 @@ This pilot measures benign false alarms on one lab workload. It leaves attack re
 
 ## Reproduce on x86-64 Linux
 
-Follow [the Java setup guide](cicflowmeter.md), then use the original Phase 4 challenge ZIP and the `mac/` directory from the companion `CIC_Native_Replay.zip`. That directory contains `metadata.json`, `normalized_flows.csv`, and `phase4_predictions.csv`. Run from this repository with the locked Python environment active:
+Follow [the Java setup guide](cicflowmeter.md), then use the [original Phase 4 challenge ZIP](../artifacts/generated-traffic/local-windows/phase-04/challenge/captures_phase4.zip) and the `mac/` directory from the companion `CIC_Native_Replay.zip`. That directory contains `metadata.json`, `normalized_flows.csv`, and `phase4_predictions.csv`. Run from this repository with the locked Python environment active:
 
 ```bash
 python processing/compare_phase4_native.py \
