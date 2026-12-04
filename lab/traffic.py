@@ -250,8 +250,11 @@ def run_scenario(
                 futures.append(future)
                 delay = 1 / parameters["rate"]
                 if scenario == "benign":
-                    # Include legitimate clustered and periodic application behavior.
+                    # Periodic keeps the base interval. Bursty groups four requests
+                    # without exceeding the same effective start-rate ceiling.
                     mode = result["profile"]
+                    if mode == "bursty" and index % 4 == 3:
+                        delay *= 4
                     if mode == "paced" or (mode == "mixed" and index % 12 >= 6):
                         delay *= rng.uniform(1, 3)
                     if mode == "mixed" and rng.random() < 0.08:

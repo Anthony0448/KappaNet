@@ -21,6 +21,30 @@ This pilot measures benign false alarms on one lab workload. It leaves attack re
 
 [Replay summary](results/cic_native/summary.csv) · [Feature comparison](results/cic_native/feature_comparison.csv) · [Provenance](results/cic_native/comparison_metadata.json) · [Completed report](../KappaNet_Experiment_Report.md)
 
+## File availability
+
+The repository includes the generic VM generator and capture source
+(`vm1-generator/`, `vm2-victim/`, `lab/traffic.py`, and `lab/capture.py`), the native
+replay comparison script, and three evidence files under `docs/results/cic_native/`:
+`summary.csv`, `feature_comparison.csv`, and `comparison_metadata.json`.
+
+The following reproduction inputs are external and are not supplied by a clone:
+
+- `captures_phase4.zip`, containing `manifest.json` and the five challenge PCAPs.
+  Use the archive with the SHA-256 recorded above; a new capture is a new experiment.
+- The `mac/` directory from `CIC_Native_Replay.zip`, containing `metadata.json`,
+  `normalized_flows.csv`, and `phase4_predictions.csv`.
+- The Phase 4 collection/analysis sources referenced in the report, including
+  `sender.py`, `collect.sh`, and `analyze.py`. These are needed to inspect or repeat
+  the original collection procedure; the replay command only needs the two inputs above.
+
+Obtain these files from the original experiment owner. The generic generator in
+this repo is a separate workflow and does not recreate the Phase 4 workload.
+Generated PCAPs, journals, capture logs, and processed datasets are intentionally
+excluded by the repository's data/runtime ignore rules. The committed summaries
+allow consistency checks but cannot replace packet-level replay inputs. This
+pilot supplies benign false-alarm evidence, not labeled attack-recall results.
+
 ## Reproduce on x86-64 Linux
 
 Follow [the Java setup guide](cicflowmeter.md), then use the original Phase 4 challenge ZIP and the `mac/` directory from the companion `CIC_Native_Replay.zip`. That directory contains `metadata.json`, `normalized_flows.csv`, and `phase4_predictions.csv`. Run from this repository with the locked Python environment active:

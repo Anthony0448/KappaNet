@@ -85,9 +85,28 @@ Do not run the entire experiment as root: only that raw SYN command and the inst
 
 Benign profiles: `mixed`, `paced`, `bursty`, `periodic`. All include varied response sizes and bounded file downloads. Use profiles, rates, concurrency, counts, and globally unique seeds across runs. The default 30-second run supports complete ten-second observations. Very short or sparse runs can yield no usable windows.
 
+With base interval `1 / effective_rate` (the seeded rate recorded in the journal):
+
+- `periodic`: one base interval between request submissions.
+- `bursty`: groups of four requests, with one base interval within each group
+  and four base intervals between groups.
+- `paced`: each interval is randomly stretched to 1–3 base intervals.
+- `mixed`: alternates six-request blocks of base and stretched intervals, with
+  occasional additional pauses of 0.5–1.5 seconds.
+
+Concurrency or slow responses can increase spacing. Sleeps are clipped at the
+traffic deadline, so the final group may be incomplete. All profiles retain the
+configured rate ceiling and operation, duration, and concurrency limits. Before
+this pacing fix, `bursty` behaved identically to `periodic`; existing recordings
+and the separate Phase 4 results have not been changed.
+
 Collect **at least six independent captures per original class**, preferably more, with distinct seeds and varied conditions. Reusing one capture under multiple IDs is rejected. Use the same harmless HTTP destination port for benign and SYN traffic to reduce port shortcuts.
 
 ## Transfer artifacts manually
+
+The generation/capture scripts are tracked in Git; generated PCAPs, journals,
+and capture logs are not. A fresh clone contains only placeholders in the data
+directories. Share recordings separately while retaining their hashes and logs.
 
 From VM1 copy `data/manifests/<id>.traffic.json` to the offline machine's `data/manifests/`. Root-created SYN journals may require sudo to copy/chown before transfer.
 

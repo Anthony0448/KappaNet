@@ -1,12 +1,11 @@
 """Run the partner's native CICFlowMeter and compare with a saved Mac replay."""
 
 import argparse
-from collections import Counter
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
