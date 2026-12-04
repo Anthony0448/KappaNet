@@ -252,6 +252,8 @@ def run_scenario(
                 if scenario == "benign":
                     # Include legitimate clustered and periodic application behavior.
                     mode = result["profile"]
+                    if mode == "bursty" and index % 4 == 3:
+                        delay *= 4
                     if mode == "paced" or (mode == "mixed" and index % 12 >= 6):
                         delay *= rng.uniform(1, 3)
                     if mode == "mixed" and rng.random() < 0.08:

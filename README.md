@@ -1,5 +1,7 @@
 # KappaNet: CICIDS2017 supervised Random Forest
 
+For automated two-VM collection, use the [mixed-traffic launchers](docs/automated_mixed_lab.md): benign HTTP/SSH/FTP alongside nine categories of bounded attack attempts, including Hulk-style and GoldenEye-style HTTP workloads. Capture-only mode supports Ubuntu ARM64 and x86_64; Java extraction remains a later Linux x86_64 step.
+
 The model workflow trains offline on the existing CICIDS2017 CSVs. VM traffic
 collection is a separate testing workflow. New PCAP extraction uses the **original
 Java [ahlashkari/CICFlowMeter](https://github.com/ahlashkari/CICFlowMeter)**, pinned
@@ -11,6 +13,8 @@ The [Phase 4 native replay pilot](docs/phase4_native_pilot.md) documents the ver
 VM PCAP comparison and the command to reproduce it with both frozen models. See the
 [completed experiment report](KappaNet_Experiment_Report.md) for the full study. The
 [generated traffic archive index](artifacts/generated-traffic/README.md) lists the original lab captures.
+
+The next [BENIGN/PortScan VM evaluation](docs/vm_attack_evaluation.md) includes a fixed collection schedule, full-flow dataset builder, and evaluation of both frozen models. Actual attack collection and Linux extraction remain required.
 
 Two separate protocols are available for binary (`BENIGN` / `ATTACK`) and multiclass models. The **closed-set experiment below** gives each evaluated category training examples and measures within-dataset classification. The preserved **day-held-out baseline** trains Monday–Wednesday, validates Thursday and tests Friday, so its held-out attack families are unseen. These tasks must not be ranked as directly comparable results. See [day-held-out methodology](docs/cicids.md) and [closed-set results](docs/cicids_closedset_results.md).
 
