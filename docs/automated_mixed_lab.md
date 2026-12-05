@@ -20,16 +20,39 @@ From the repository root:
 First startup installs missing Python/system dependencies and asks for sudo when
 needed. Temporary internet is needed for installation; disconnect the NAT adapter
 afterward. The launcher waits for isolated networking. Receiver startup installs
-a root-owned, bounded capture helper; sudo authorization may be refreshed after
+a root-owned, bounded capture helper and its shared network validator; sudo authorization may be refreshed after
 pairing. This is the only privileged runtime component. No passwordless sudo rule
 is installed. VM provisioning, host-only adapter selection, firewall permission
 for the lab ports, and disabling host/guest forwarding are prerequisites.
 
 Both VMs need an assigned private IPv4 address. UDP broadcast on port 18002 finds
 the opposite role; TCP 18003 coordinates an exclusive campaign. Multiple candidates
-are rejected. Discovery waits up to five minutes. With multiple private interfaces,
-pass `--interface <name>` on the affected VM. Do not open these ports to other
+are rejected. Discovery waits up to five minutes. `--interface <name>` selects the
+lab interface, but other adapters with assigned global-scope addresses must still
+be disconnected. Do not open these ports to other
 networks. No peer IP, SSH key, system SSH change, or real OS user account is needed.
+
+### UTM Apple virtualization: host-only compatibility
+
+Both VMs may keep their automatically assigned host-only IPv4 addresses and
+private IPv6 unique-local addresses (`fc00::/7`). UTM can advertise a DHCP default
+route whose gateway is the guest's own IPv4 address, for example
+`default via 192.168.160.2 dev enp0s1` on the VM at `192.168.160.2`.
+The launcher and privileged helper share a validator which accepts this exact
+self-pointing IPv4 DHCP default on the selected interface. The route must not
+point to the other VM, your Mac, or another gateway. Other default/gateway routes,
+public addresses, unrelated addressed interfaces, forwarding, and routed peers
+remain rejected. Rejections include the offending address or route.
+
+Do not delete that self-pointing route, disable lab IPv6, or edit Ubuntu network
+profiles just to satisfy these scripts. Keep both VMs set to **Host Only** in UTM;
+this exception does not prove host/hypervisor isolation and does not make Shared
+Network or NAT acceptable during collection. The scripts only inspect networking;
+they never change it.
+
+After updating both checkouts, stop any old launchers with Ctrl+C and rerun the
+same commands above. Receiver startup installs the updated root-owned validator
+alongside the capture helper automatically. No additional flags are required.
 
 ## What runs
 

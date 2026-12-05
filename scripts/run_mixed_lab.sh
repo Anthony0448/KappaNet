@@ -17,6 +17,7 @@ if ! command -v tcpdump >/dev/null || ! command -v ip >/dev/null || [[ ! -x .ven
 fi
 if [[ "$ROLE" == receiver ]]; then
   sudo install -d -o root -g root -m 0755 /usr/local/lib/kappanet
+  sudo install -o root -g root -m 0644 lab/lab_network.py /usr/local/lib/kappanet/lab_network.py
   sudo install -o root -g root -m 0644 scripts/mixed_capture.py /usr/local/lib/kappanet/mixed_capture.py
 fi
 exec .venv/bin/python -m lab.mixed_lab "$ROLE" "$@"

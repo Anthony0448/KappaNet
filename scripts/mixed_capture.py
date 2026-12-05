@@ -12,6 +12,10 @@ import sys
 import time
 from pathlib import Path
 
+# -I excludes the script directory. Import only the root-owned installed module.
+sys.path.insert(0, "/usr/local/lib/kappanet")
+from lab_network import inspect_network
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -24,19 +28,7 @@ def main():
     peer = ipaddress.ip_address(args.peer)
     if peer.version != 4 or not peer.is_private or peer.is_loopback:
         raise ValueError("Peer must be a private lab IPv4 address")
-    routes = json.loads(subprocess.check_output(["ip", "-j", "route", "get", str(peer)]))
-    if len(routes) != 1 or routes[0].get("dev") != args.interface or "gateway" in routes[0]:
-        raise ValueError("Peer must be directly connected")
-    own = routes[0].get("prefsrc") or routes[0].get("src")
-    if not own:
-        raise ValueError("Cannot determine lab source address")
-    ipaddress.IPv4Address(own)
-    for family in ("-4", "-6"):
-        routes = json.loads(
-            subprocess.check_output(["ip", "-j", family, "route", "show", "table", "all"])
-        )
-        if any(r.get("dst") == "default" or r.get("gateway") for r in routes):
-            raise ValueError("Routed connectivity is forbidden during capture")
+    _, own, _ = inspect_network(args.interface, str(peer))
     gid = int(os.environ["SUDO_GID"])
     base = Path("/var/lib/kappanet/mixed")
     for folder in (base.parent, base, base / args.campaign):

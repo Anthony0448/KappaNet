@@ -23,6 +23,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import asyncssh
 
 from lab.common import ROOT, cli_entry, digest, save_json, utc_now
+from lab.lab_network import inspect_network
 from lab.mixed_http_client import RequestBudget, http_workload
 from lab.mixed_scenarios import ATTACKS, HTTP_ATTACKS, LABELS, PORTS
 from lab.mixed_services import Services
@@ -33,37 +34,7 @@ DISCOVERY, CONTROL = 18002, 18003
 
 
 def interface_info(selected=None):
-    for family in ("-4", "-6"):
-        routes = json.loads(
-            subprocess.check_output(["ip", "-j", family, "route", "show", "table", "all"])
-        )
-        if any(r.get("dst") == "default" or r.get("gateway") for r in routes):
-            raise ValueError("Disconnect routed/NAT interfaces before collection")
-    for family in ("ipv4", "ipv6"):
-        if Path(f"/proc/sys/net/{family}/conf/all/forwarding").read_text().strip() != "0":
-            raise ValueError("Disable forwarding before collection")
-    candidates = []
-    for item in json.loads(subprocess.check_output(["ip", "-j", "address"])):
-        for addr in item.get("addr_info", []):
-            if addr.get("scope") != "global":
-                continue
-            if addr["family"] != "inet":
-                raise ValueError("Unrelated global IPv6 address present")
-            net = ipaddress.ip_interface(f"{addr['local']}/{addr['prefixlen']}")
-            if (
-                not any(
-                    net.network.subnet_of(ipaddress.ip_network(block))
-                    for block in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
-                )
-                or not 24 <= net.network.prefixlen <= 30
-            ):
-                raise ValueError("Use a private directly connected /24 or smaller lab subnet")
-            candidates.append((item["ifname"], str(net.ip), net.network))
-    if selected:
-        candidates = [c for c in candidates if c[0] == selected]
-    if len(candidates) != 1:
-        raise ValueError("Expected one lab IPv4 address; use --interface for ambiguity")
-    return candidates[0]
+    return inspect_network(selected)
 
 
 def discover(role, own, network, instance, timeout=300):
