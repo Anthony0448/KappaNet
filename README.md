@@ -9,6 +9,8 @@ to a source commit; the similarly named Python package has been removed.
 See [Java extractor setup and pilot validation](docs/cicflowmeter.md) before
 collecting a VM test dataset. Existing CICIDS2017 CSV training needs no extractor.
 
+Evaluate the newly uploaded nine-category capture with the [Colab workflow](docs/colab_mixed_evaluation.md). It packages the original ZIP and both frozen models for native Linux extraction and reproducible scoring.
+
 The [Phase 4 native replay pilot](docs/phase4_native_pilot.md) documents the verified
 VM PCAP comparison and the command to reproduce it with both frozen models. See the
 [completed experiment report](KappaNet_Experiment_Report.md) for the full study. The
