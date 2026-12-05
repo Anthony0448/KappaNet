@@ -152,7 +152,7 @@ models/cicids_closedset_multiclass/model.joblib
 models/cicids_closedset_multiclass/training.json
 ```
 
-The CIC weights total about 22 MB. Keep new raw data, unrestricted capture exports, and generated outputs in local run directories. See the [evidence index](../artifacts/evaluations/README.md) for the curated artifacts that accompany the report.
+The CIC weights total about 22 MB. Keep new raw data, unrestricted capture exports, and generated outputs in local run directories. See the [evidence index](../artifacts/evaluations/README.md) for the curated experiment artifacts.
 
 After cloning, install the locked environment from the repository root:
 

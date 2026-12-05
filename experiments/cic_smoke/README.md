@@ -4,7 +4,7 @@ Ubuntu records one full, bidirectional `traffic.pcap` while driving Kali over SS
 
 This package contains both closed-set model bundles and their `training.json` files from KappaNet's CIC commit `2e074208b7d8d88b127dcf4f405fba1fc23376e1`. Offline scoring uses Java CICFlowMeter at commit `98a5ebad0df579cc8b43eedd3421b3ae87699901`. [CIC branch](https://github.com/Anthony0448/KappaNet/tree/2e074208b7d8d88b127dcf4f405fba1fc23376e1) · [Java extractor source](https://github.com/ahlashkari/CICFlowMeter/tree/98a5ebad0df579cc8b43eedd3421b3ae87699901)
 
-For the report, start with the [archived capture](../../artifacts/generated-traffic/cic-flow/benign-http-smoke/capture.zip), [saved outputs](../../artifacts/evaluations/cic-smoke/results.zip), and [offline scoring instructions](../../docs/reproduce.md#frozen-cicids2017-models-on-archived-flows). The steps below cover a fresh paired-VM smoke run. See [notebook packaging from a clone](../../docs/notebook-packages.md) for the upload bundle.
+For offline replay, use the [archived capture](../../artifacts/generated-traffic/cic-flow/benign-http-smoke/capture.zip), [saved outputs](../../artifacts/evaluations/cic-smoke/results.zip), and [offline scoring instructions](../../docs/reproduce.md#frozen-cicids2017-models-on-archived-flows). The steps below cover a fresh paired-VM smoke run. See [notebook packaging from a clone](../../docs/notebook-packages.md) for the upload bundle.
 
 ## Kali VM
 

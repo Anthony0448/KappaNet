@@ -1,6 +1,6 @@
 # Historical artifact storage and provenance
 
-The presentation branch includes the [original benign capture archives](../artifacts/generated-traffic/README.md) and [curated results and frozen bundles](../artifacts/evaluations/README.md). The notes below describe the workspace layout used in the earlier repository audit.
+The repository includes the [original benign capture archives](../artifacts/generated-traffic/README.md) and [curated results and frozen bundles](../artifacts/evaluations/README.md). The notes below describe the workspace layout used in the earlier repository audit.
 
 The repository includes experiment source, notebooks with outputs cleared, guides, historical reports, and small CSV/JSON result exports. Raw PCAPs, model weights, runtime logs, ZIP packages, and unpacked raw run directories stay local. Their omission is intentional; a fresh clone alone cannot replay the historical PCAP experiments.
 

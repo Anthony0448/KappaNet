@@ -1,6 +1,6 @@
-# Reproduce the report’s offline results
+# Reproduce the offline results
 
-Run these commands from the repository root on macOS or Linux with Python 3.13, `uv`, and `unzip`. Each replay uses a fresh temporary directory. The [evidence index](../artifacts/evaluations/README.md) maps the archives to the report. Use the frozen model files from this repository.
+Run these commands from the repository root on macOS or Linux with Python 3.13, `uv`, and `unzip`. Each replay uses a fresh temporary directory. The [evidence index](../artifacts/evaluations/README.md) lists the archived inputs and outputs by experiment. Use the frozen model files from this repository.
 
 ## Phase 3 and Phase 4 timing challenges
 
