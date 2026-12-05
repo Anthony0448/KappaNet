@@ -1,6 +1,6 @@
 # KappaNet
 
-[**Read the CS 171 report**](docs/KappaNet_Report.pdf) · [Evidence by report section](artifacts/evaluations/README.md) · [Offline replay instructions](docs/reproduce.md)
+The CS 171 report is submitted separately. [Evidence by report section](artifacts/evaluations/README.md) · [Offline replay instructions](docs/reproduce.md)
 
 KappaNet studies what transfers from benchmark data to lab traffic. One track classifies individual bidirectional flows with frozen Random Forests trained on CICIDS2017. The other scores ten-second windows for repeated TCP connection clusters in benign HTTP traffic.
 

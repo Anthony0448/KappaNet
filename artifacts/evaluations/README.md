@@ -1,6 +1,6 @@
 # Evidence for the CS 171 report
 
-The [submitted report](../../docs/KappaNet_Report.pdf) is the starting point. Its references [7]–[9] identify the benchmark, lab captures, and external evaluation. The [checksum manifest](sha256.json) records the exact files in this evidence collection. The [replay guide](../../docs/reproduce.md) uses the frozen models and archived inputs.
+References [7]–[9] in the separately submitted CS 171 report identify the benchmark, lab captures, and external evaluation. The [checksum manifest](sha256.json) records the exact files in this evidence collection. The [replay guide](../../docs/reproduce.md) uses the frozen models and archived inputs.
 
 | Report section | Evidence |
 | --- | --- |
