@@ -1,10 +1,10 @@
 # KappaNet
 
-The CS 171 report is submitted separately. [Evidence by report section](artifacts/evaluations/README.md) · [Offline replay instructions](docs/reproduce.md)
+[Experiment results and artifacts](artifacts/evaluations/README.md) · [Offline replay instructions](docs/reproduce.md)
 
 KappaNet studies what transfers from benchmark data to lab traffic. One track classifies individual bidirectional flows with frozen Random Forests trained on CICIDS2017. The other scores ten-second windows for repeated TCP connection clusters in benign HTTP traffic.
 
-| Report finding | Supporting evidence |
+| Result | Supporting evidence |
 | --- | --- |
 | The CICIDS2017 closed-set benchmark and the day-held-out benchmark answer different questions about generalization. | [Closed-set results](docs/cicids_closedset_results.md) and [day-held-out results](docs/cicids_results.md) |
 | In one mixed VM campaign, the frozen binary model detected 3 of 456 attack-labeled flow rows. The replay reproduced all 4,708 binary decisions. | [Mixed-campaign evaluation](artifacts/evaluations/README.md#mixed-vm-campaign) |
