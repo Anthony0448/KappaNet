@@ -53,3 +53,21 @@ id_ed25519
 !/results/.gitkeep
 
 # Commit pyproject.toml, uv.lock, and requirements.txt for reproducibility.
+
+# Local handoff and preserved originals.
+AGENTS.md
+.local-artifacts/
+.python-version
+
+# Generated copies and captures. Curated archives under artifacts/ are tracked.
+*.pcap
+*.pcapng
+*.joblib
+*.zip
+!artifacts/**/*.zip
+!artifacts/evaluations/local-windows/phase-03/frozen-bundle.joblib
+!/models/cicids_closedset_binary/model.joblib
+!/models/cicids_closedset_multiclass/model.joblib
+/experiments/cic_smoke/.flowmeter/
+/experiments/cic_smoke/models/
+/output/

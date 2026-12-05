@@ -1,0 +1,5 @@
+path,session_id,label,split,start,end
+ordinary_train.csv,ordinary_train,benign,train,,
+ordinary_val.csv,ordinary_val,benign,val,,
+ordinary_test.csv,ordinary_test,benign,test,,
+burst_test.csv,burst_test,attack,test,,

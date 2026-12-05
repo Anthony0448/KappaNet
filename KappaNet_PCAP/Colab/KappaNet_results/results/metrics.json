@@ -1,0 +1,74 @@
+{
+  "schema": "tcp-syn-window-v1",
+  "sklearn_version": "1.8.0",
+  "threshold": 0.5595463717445083,
+  "target_validation_fpr": 0.05,
+  "observed_validation_fpr": 0.0,
+  "observed_count_validation_fpr": 0.0,
+  "count_threshold": 20.0,
+  "counts": {
+    "('test', 'attack')": 24,
+    "('test', 'benign')": 60,
+    "('train', 'benign')": 60,
+    "('val', 'benign')": 60
+  },
+  "isolation_forest": {
+    "TN": 60,
+    "FP": 0,
+    "FN": 24,
+    "TP": 0,
+    "recall": 0.0,
+    "false_positive_rate": 0.0,
+    "precision": null,
+    "average_precision": 0.34771825396825395
+  },
+  "peak_threshold": 3.0,
+  "observed_peak_validation_fpr": 0.0,
+  "peak_rule": {
+    "TN": 60,
+    "FP": 0,
+    "FN": 0,
+    "TP": 24,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "precision": 1.0,
+    "average_precision": 1.0
+  },
+  "count_rule": {
+    "TN": 60,
+    "FP": 0,
+    "FN": 24,
+    "TP": 0,
+    "recall": 0.0,
+    "false_positive_rate": 0.0,
+    "precision": null,
+    "average_precision": 0.2857142857142857
+  },
+  "per_session": {
+    "burst_test": {
+      "TN": 0,
+      "FP": 0,
+      "FN": 24,
+      "TP": 0,
+      "recall": 0.0,
+      "false_positive_rate": null,
+      "precision": null,
+      "average_precision": 1.0
+    },
+    "ordinary_test": {
+      "TN": 60,
+      "FP": 0,
+      "FN": 0,
+      "TP": 0,
+      "recall": null,
+      "false_positive_rate": 0.0,
+      "precision": null,
+      "average_precision": null
+    }
+  },
+  "test_feature_vector_overlap_fraction": 0.7142857142857143,
+  "warnings": [
+    "Laboratory/benchmark results do not establish production or zero-day detection.",
+    "Small calibration sample. Report observed counts and rates on independent sessions."
+  ]
+}

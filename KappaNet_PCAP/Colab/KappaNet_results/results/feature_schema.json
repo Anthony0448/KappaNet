@@ -1,0 +1,14 @@
+{
+  "schema": "tcp-syn-window-v1",
+  "features": [
+    "syn_packets",
+    "unique_dst_ports",
+    "peak_syn_per_second"
+  ],
+  "window_seconds": 10,
+  "threshold": 0.5595463717445083,
+  "count_threshold": 20.0,
+  "peak_threshold": 3.0,
+  "preprocessing": "numpy.log1p",
+  "sklearn_version": "1.8.0"
+}

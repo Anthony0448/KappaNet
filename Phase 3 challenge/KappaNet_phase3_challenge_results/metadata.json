@@ -1,0 +1,21 @@
+{
+  "stage": "challenge",
+  "python": "3.13.18",
+  "sklearn": "1.8.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "archive_sha256": "d17b1401a8fa977ced8340bd19b5d337c09da05ae4464da60f13ed195cdcf0b2",
+  "script_sha256": {
+    "analyze.py": "3a7f286f275fba4ccb6795c262fc9ec46d7fa3dab3a35e651ab99b6bd301d595",
+    "extract.py": "3f6139bdfd85057d2094b50ad1a6cc679f69f2b0302a7e20a1ff1aba5a0d4d99",
+    "sender.py": "94416c77668d74cad3b6268b912345701a7e2bb7b7365c84ecec2fc9b118f7bb"
+  },
+  "bundle_sha256": "bd75a828f11cbcd422f6126d448322a12db172c4b4e912ff4795ef5e70532d18",
+  "thresholds": {
+    "peak_rule": 11.0,
+    "logistic_base": 0.5403219491610532,
+    "isolation_base": 0.6366108744158201,
+    "logistic_expanded": 0.4854222755043778,
+    "isolation_expanded": 0.5997292649301973
+  }
+}
