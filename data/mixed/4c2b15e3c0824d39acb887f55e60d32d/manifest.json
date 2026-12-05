@@ -1,0 +1,419 @@
+{
+  "protocol": "automixed-v1",
+  "campaign": "4c2b15e3c0824d39acb887f55e60d32d",
+  "status": "complete",
+  "segments": [
+    {
+      "start": "2026-12-05T00:17:04.420332+00:00",
+      "end": "2026-12-05T00:18:04.537280+00:00",
+      "pcap": "000.pcap",
+      "validation": {
+        "packet_count": 1814,
+        "bytes": 1495613,
+        "sha256": "0a7db14607f3efeb7fb06fbc24140d51bd0fe1ac337ade5b31e4e43a63df103d"
+      },
+      "journal": "000.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:18:09.568791+00:00",
+      "end": "2026-12-05T00:19:09.675871+00:00",
+      "pcap": "001.pcap",
+      "validation": {
+        "packet_count": 1824,
+        "bytes": 1293272,
+        "sha256": "c7b2e6dd502f3e22f5c8dac65e33fcd03f3c3dc76c4193cd1709187aa5c72f5e"
+      },
+      "journal": "001.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:19:14.708615+00:00",
+      "end": "2026-12-05T00:20:14.807662+00:00",
+      "pcap": "002.pcap",
+      "validation": {
+        "packet_count": 1878,
+        "bytes": 1693623,
+        "sha256": "57acf4ecbe1873343987f91400d5f92cb7743b0e63d64166cef3090af6b7b468"
+      },
+      "journal": "002.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:20:19.838465+00:00",
+      "end": "2026-12-05T00:21:19.956932+00:00",
+      "pcap": "003.pcap",
+      "validation": {
+        "packet_count": 1674,
+        "bytes": 1913808,
+        "sha256": "209760f11e2ebb08bdbbc3fb7912a032955fc1de8d636c75d0dfbd819a5ac661"
+      },
+      "journal": "003.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:21:25.002314+00:00",
+      "end": "2026-12-05T00:22:25.094591+00:00",
+      "pcap": "004.pcap",
+      "validation": {
+        "packet_count": 2247,
+        "bytes": 1811748,
+        "sha256": "317e56cd2b328e2de2fd71d2eb588e6347bd265723755adfa0f2784b170fb718"
+      },
+      "journal": "004.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:22:30.115971+00:00",
+      "end": "2026-12-05T00:23:30.227673+00:00",
+      "pcap": "005.pcap",
+      "validation": {
+        "packet_count": 2070,
+        "bytes": 1198863,
+        "sha256": "2cd70d480fa972a7c30571683eeac04dd75cfb910569ca3159f166642600c45e"
+      },
+      "journal": "005.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:23:35.268762+00:00",
+      "end": "2026-12-05T00:24:35.369993+00:00",
+      "pcap": "006.pcap",
+      "validation": {
+        "packet_count": 1815,
+        "bytes": 1780096,
+        "sha256": "41e416676d3d081ac6b8bfb1a44bb2972720422b4b7dc59f1d3d80498fed9633"
+      },
+      "journal": "006.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:24:40.394677+00:00",
+      "end": "2026-12-05T00:25:40.496047+00:00",
+      "pcap": "007.pcap",
+      "validation": {
+        "packet_count": 2365,
+        "bytes": 2014213,
+        "sha256": "8c54d0d6d5ffee4426713eac85227ba3c38bbd19dba25876b71abbe76b5738e7"
+      },
+      "journal": "007.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:25:45.538263+00:00",
+      "end": "2026-12-05T00:26:45.630803+00:00",
+      "pcap": "008.pcap",
+      "validation": {
+        "packet_count": 2102,
+        "bytes": 1330348,
+        "sha256": "3ed8452a1dac965a2d23fabbe40d5961dbeb17e539d7e650118d1a08247477cd"
+      },
+      "journal": "008.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:26:50.670038+00:00",
+      "end": "2026-12-05T00:27:50.765691+00:00",
+      "pcap": "009.pcap",
+      "validation": {
+        "packet_count": 1784,
+        "bytes": 1753827,
+        "sha256": "d0d9f156697b3c0ea7a57e166ab07b8786a2df6a1061fe560b5b4fa7ebef4fdd"
+      },
+      "journal": "009.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:27:55.802897+00:00",
+      "end": "2026-12-05T00:28:55.896743+00:00",
+      "pcap": "010.pcap",
+      "validation": {
+        "packet_count": 1656,
+        "bytes": 1296599,
+        "sha256": "1c8c747f1079a6e7029abc688d7bc951d342d6ddcd362d19a247827975e8fe02"
+      },
+      "journal": "010.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:29:00.925859+00:00",
+      "end": "2026-12-05T00:30:01.035528+00:00",
+      "pcap": "011.pcap",
+      "validation": {
+        "packet_count": 1686,
+        "bytes": 1278477,
+        "sha256": "d1feade529f3da3f8e5ff37642ae9318eb80d412efc9c7e24ee9a298c4aec598"
+      },
+      "journal": "011.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:30:06.060950+00:00",
+      "end": "2026-12-05T00:31:06.173928+00:00",
+      "pcap": "012.pcap",
+      "validation": {
+        "packet_count": 1865,
+        "bytes": 1284245,
+        "sha256": "fa805f2a058b42a733cea38d3e2342991430ec0bbf4e806a656e7411b8ae1b9a"
+      },
+      "journal": "012.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:31:11.208672+00:00",
+      "end": "2026-12-05T00:32:11.296697+00:00",
+      "pcap": "013.pcap",
+      "validation": {
+        "packet_count": 1779,
+        "bytes": 1442544,
+        "sha256": "20391970f97e37ed6c81fb7f0598626122ce76cd30aa9f885915717a0588dea1"
+      },
+      "journal": "013.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:32:16.322325+00:00",
+      "end": "2026-12-05T00:33:16.431482+00:00",
+      "pcap": "014.pcap",
+      "validation": {
+        "packet_count": 2374,
+        "bytes": 1920621,
+        "sha256": "8eefaf0808a60e16d76a31b509652e744780e7d7aefe2029b5c5a28a0b4e3a4a"
+      },
+      "journal": "014.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:33:21.458740+00:00",
+      "end": "2026-12-05T00:34:21.553373+00:00",
+      "pcap": "015.pcap",
+      "validation": {
+        "packet_count": 1654,
+        "bytes": 2139632,
+        "sha256": "90cf3ff7ad44626eed85fc93c7d278ca183df035cf673b65c61cb1e679960269"
+      },
+      "journal": "015.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:34:26.588299+00:00",
+      "end": "2026-12-05T00:35:26.706180+00:00",
+      "pcap": "016.pcap",
+      "validation": {
+        "packet_count": 1937,
+        "bytes": 1569670,
+        "sha256": "6f13b371b780be21311370e61fe52ef763174966102f13c494dea75dd2ec3392"
+      },
+      "journal": "016.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:35:31.742154+00:00",
+      "end": "2026-12-05T00:36:31.850864+00:00",
+      "pcap": "017.pcap",
+      "validation": {
+        "packet_count": 1926,
+        "bytes": 1876013,
+        "sha256": "9c33d049139f0e908e288c9b57730547ce522d4345262551c31656a54b110870"
+      },
+      "journal": "017.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:36:36.891222+00:00",
+      "end": "2026-12-05T00:37:36.999114+00:00",
+      "pcap": "018.pcap",
+      "validation": {
+        "packet_count": 1735,
+        "bytes": 1697694,
+        "sha256": "034f02c37911e43bdd637b8b85206a7fb7b5f5a8cab9ed6e6f849df6655a9755"
+      },
+      "journal": "018.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:37:42.032039+00:00",
+      "end": "2026-12-05T00:38:42.127348+00:00",
+      "pcap": "019.pcap",
+      "validation": {
+        "packet_count": 2047,
+        "bytes": 1528439,
+        "sha256": "1e3ca0aaa98019bc0128145cb70fcfabfd39ce7ec3026bc05c1663935a4ee314"
+      },
+      "journal": "019.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:38:47.165669+00:00",
+      "end": "2026-12-05T00:39:47.260412+00:00",
+      "pcap": "020.pcap",
+      "validation": {
+        "packet_count": 1630,
+        "bytes": 1542086,
+        "sha256": "03a44b199d0be7a4da4a91fc79e94a8d9fb5dc08c67c6a7e72b2bc1e8fc38073"
+      },
+      "journal": "020.traffic.json",
+      "dropped": 0
+    },
+    {
+      "start": "2026-12-05T00:39:52.288676+00:00",
+      "end": "2026-12-05T00:40:52.379557+00:00",
+      "pcap": "021.pcap",
+      "validation": {
+        "packet_count": 2262,
+        "bytes": 1598996,
+        "sha256": "277dcd3ce81931c2a21ada3fdbc573580cca5f80ed20770a684902bc11528718"
+      },
+      "journal": "021.traffic.json",
+      "dropped": 0
+    }
+  ],
+  "receiver_ip": "192.168.160.3",
+  "generator_ip": "192.168.160.2",
+  "created": "2026-12-05T00:17:03.896858+00:00",
+  "environment": "Linux-7.0.0-44-generic-aarch64-with-glibc2.43",
+  "settings": {
+    "ports": [
+      8000,
+      2222,
+      2121,
+      8001,
+      8002,
+      8003,
+      8004,
+      8005
+    ],
+    "segment_seconds": 60,
+    "attack_seconds": 10,
+    "background_rate": 2,
+    "attack_rate": 2,
+    "flood_rate": 4,
+    "flood_request_budget": 40,
+    "benign_concurrency": 4,
+    "attack_concurrency": 2
+  },
+  "source_sha256": {
+    "lab/lab_network.py": "d799617b15ca38fffc33ab7df9ce43bc48d14be2d91a3f9dea3875fe582c677b",
+    "lab/traffic.py": "0860d74e78a7648c173122297d45f180f27e547292338d65f11722adb132b1db",
+    "lab/schema.py": "91294af6b6c6cffd3880975fcb29a56966476f599b89abab946d037d765bb697",
+    "lab/server.py": "948a66e736dde783ebedd2af76b297c9aaf6aeb1dc5981cb7a8b5bd73a98c679",
+    "lab/mixed_lab.py": "38b5a6bcc7baf579d3e7c92be4578f03c732efdf98ac222a2fed427a0e45602c",
+    "lab/__init__.py": "53fd3229f6537aa66204e3af4efa2266d0092245765902006954f55e60564bd4",
+    "lab/pcap.py": "69e627b460e36d1971a83bf56fef337679e05e2e80cb7add0a28764513de38b4",
+    "lab/mixed_scenarios.py": "019742e9b915af90c231e63c16166bd8bb710d388ac4b5355933822da78d5f69",
+    "lab/thresholds.py": "12267929e89ea0732c125e84cf2400918bfa4d5cf2a0bee291a8ea52ed9a6384",
+    "lab/extraction.py": "ab20477ad061cba4ad0993a891730d29647a4b4e01dffce836e30fabde80f462",
+    "lab/cicids_closedset.py": "9f0dbbf35c32653db3cd7282393c0ef93004da96c8d86829e3f1c213c6130ae4",
+    "lab/mixed_http.py": "2586795a50518de592da6355b5112f52449f1a932d5d0cd39abf8b6588349381",
+    "lab/mixed_io.py": "b09cd49b65f890763d4d358c84c794d777028dfd57752ccd1ef117dab296342c",
+    "lab/services.py": "0ddb8cc76af5dc1f2976670dae1f72fecb550a293d849e65c07f69e5e2b2902a",
+    "lab/vm_evaluation.py": "ca9acdcef539083e9a1783574a5186342eb1af06520730b09f9ada7a6db9bd17",
+    "lab/capture.py": "01902adec53dfb905616c532502f5c0880dcc250877ddc81f8f467668e08c728",
+    "lab/mixed_http_client.py": "b509d91fa326c6ad229ada98bd828027bc8731d684fe781330e525dc665864b8",
+    "lab/dataset.py": "7dbc82fc2776998b0322483fbf625c798a033aee99ae94868e6f99d67e669148",
+    "lab/windows.py": "028de6ba83455b78aa5a164eac4c940daff1645220b6ff4fdb268090cd35ae46",
+    "lab/cicids.py": "50ae123a019013753cf2d257ecc8144f1c6bd5fbed82142a0506f1aa18c5fe44",
+    "lab/mixed_services.py": "f13886d48f6a4334c2f35905def5266796ba4b030868c7e6388e80de945e7825",
+    "lab/controller.py": "53b83a35d34e9079b2d1de06eb587954814d183524a9382acdb25d92398136e6",
+    "lab/learning.py": "d75049f544c897dc95f6c055571b144e136235d978273e8eb334b7b65c86b708",
+    "lab/cicids_metadata.py": "ee406d96927344c106ed681339882f43324a4e15dd16d87d3c48d7291921472c",
+    "lab/common.py": "cc184923372a70681a149f9395d4907a0c10ecd2c5bf62af767a86f5ebc0a44b",
+    "scripts/preflight.py": "be730f0bfd5e249612777337f44637bf518115560ea45be2c77edbe129b979e2",
+    "scripts/mixed_capture.py": "15a9e701d45d4440d762bb4dd96a18a4b75488503a415a34ee7d8ac688cba7e6",
+    "scripts/setup_cicflowmeter.py": "67cce97a87ff4fb2708ca52858ad045edfddaf936342077cf62259cd96208ba5",
+    "scripts/capture_admin.py": "a4523b48545116af5beb8a155fc2772e5978d3c249075e4c5eafb3610bedfb25",
+    "scripts/environment_check.py": "45638fb2a5764aa4c7dab1f7f85dfb84e3a6969b666c49cc796edb0001acfa12"
+  },
+  "requirements_sha256": "1188957357ae9e7d3025d86f374d873b58b302d9aa53c22bd307377b1ae8c9ef",
+  "scenario_mapping": {
+    "benign": "BENIGN",
+    "port_scan": "PortScan",
+    "ssh_guess": "SSH-Patator",
+    "ftp_guess": "FTP-Patator",
+    "web_guess": "Web Attack - Brute Force",
+    "xss_probe": "Web Attack - XSS",
+    "slow_headers": "DoS slowloris",
+    "slow_body": "DoS Slowhttptest",
+    "hulk": "DoS Hulk",
+    "goldeneye": "DoS GoldenEye"
+  },
+  "workload_version": "kappanet-bounded-v2",
+  "unsupported_categories": [
+    "Bot",
+    "DDoS"
+  ],
+  "seed": 3284237158,
+  "expected_segments": 22,
+  "source_revision": "fdc80d1b6f6f0c685177387ca912e55e1bdfd83c",
+  "source_dirty": false,
+  "files_sha256": {
+    "011.traffic.json": "a4cd141e3ca1c7663fdc9cc456bcef3eb3494d0e892bce6f1979f0aec3b098b4",
+    "007.pcap": "8c54d0d6d5ffee4426713eac85227ba3c38bbd19dba25876b71abbe76b5738e7",
+    "009.traffic.json": "77e9d1f5916618791a01cd213d4798e8b5936256add0048c502cc773290b4c44",
+    "005.tcpdump.log": "d5641e61920dc192500e572f3c1c7c2979869a4c36428b484797b147ce4c99c8",
+    "000.pcap": "0a7db14607f3efeb7fb06fbc24140d51bd0fe1ac337ade5b31e4e43a63df103d",
+    "014.traffic.json": "cb2d7a8158673ce21526f7aa30e416d0cca219fa667429f2b5301016ee3a8231",
+    "020.pcap": "03a44b199d0be7a4da4a91fc79e94a8d9fb5dc08c67c6a7e72b2bc1e8fc38073",
+    "007.traffic.json": "2052607388ed88a4669021f2c1f7a5f4840c76bff560af34229767c708cecf4e",
+    "003.pcap": "209760f11e2ebb08bdbbc3fb7912a032955fc1de8d636c75d0dfbd819a5ac661",
+    "016.tcpdump.log": "d396b5f45c322a576d11d6fb97fe2cf05cb4363e4deed81ee859b1cb736e687a",
+    "021.traffic.json": "4e20a27749c0ace5f1cfd8180e4c431af6db87add7124e1e98e0a034c705356a",
+    "021.tcpdump.log": "c7c5af917d40bce68f6409efdc4b77fc32e3e78ee55741fabf94bf99aafeb776",
+    "019.traffic.json": "40e7f628a83477bb6d2956e4b25e4ad8fbebe49cb52629badc7fbbcaaf12c8cb",
+    "014.pcap": "8eefaf0808a60e16d76a31b509652e744780e7d7aefe2029b5c5a28a0b4e3a4a",
+    "009.pcap": "d0d9f156697b3c0ea7a57e166ab07b8786a2df6a1061fe560b5b4fa7ebef4fdd",
+    "021.pcap": "277dcd3ce81931c2a21ada3fdbc573580cca5f80ed20770a684902bc11528718",
+    "001.traffic.json": "784047969c0ba7006180996c14dc2bfa50bee67bcfdbd8a7f6b023088cfb1254",
+    "008.tcpdump.log": "08fb3aa3a815e788e646f8889c82eaea8bf297b14a7d3dda07f0fdbd9a5d458b",
+    "019.tcpdump.log": "117c0fdd6c917739bd4c3ae3aedbd54270315bd4464998131bca37514d31aeeb",
+    "018.pcap": "034f02c37911e43bdd637b8b85206a7fb7b5f5a8cab9ed6e6f849df6655a9755",
+    "018.traffic.json": "98ba338e047a28bc881143566cedc36f973552120d35ca52d273a958cb0bf590",
+    "006.traffic.json": "19e7871c570d687f48c95313539b13f97badae0982f315ceabddd877e80aaa6f",
+    "010.traffic.json": "ec23c55f512802c9d76719e6165ce773317f8c4a6ee885bac455556a9bd8f33e",
+    "004.tcpdump.log": "350c8f7283d65eac0ead221274e3e8cfdf4fbfc463df7c208cfe53e535a7f01c",
+    "015.tcpdump.log": "8cbba1fb66f7be086b59e34824909c682c4e4dcf70934b9a1b109985edd5dcf9",
+    "012.pcap": "fa805f2a058b42a733cea38d3e2342991430ec0bbf4e806a656e7411b8ae1b9a",
+    "000.traffic.json": "49e0fbfaf0a8a37b9cc91908dbefcd73626d6a25b07213b32ab63b9a9fd1d520",
+    "http.jsonl": "7443aa03dab466f8461422aebaeb5dfee062f674748e877ff493c419a1693119",
+    "007.tcpdump.log": "757917848308b382c99001a9ee39bed04abe38ab207b9daaaf5b8a077dcfbc9b",
+    "018.tcpdump.log": "78e04a5afdf598d74a2321f276e31c1d8bab471bc3736cac00273070e3a0f1a7",
+    "003.traffic.json": "cf6b69ca9ceecd5cfc800caf7cb35e780ba783795eb32482b34d501c64b11bef",
+    "010.pcap": "1c8c747f1079a6e7029abc688d7bc951d342d6ddcd362d19a247827975e8fe02",
+    "001.tcpdump.log": "c9578b939735b7a0b7c385badc529f1fd82b22ff83adb68aa4b81b1713112fff",
+    "013.pcap": "20391970f97e37ed6c81fb7f0598626122ce76cd30aa9f885915717a0588dea1",
+    "006.tcpdump.log": "6ccbfd2ab49d4e747e5e52f5d9ed4e06b2b237a9786e60b3edea492d161703f3",
+    "011.pcap": "d1feade529f3da3f8e5ff37642ae9318eb80d412efc9c7e24ee9a298c4aec598",
+    "011.tcpdump.log": "6ac8345c7d2d493349d6d87a9dee4845287ae96f530b6874796e5c7d41bc3ef3",
+    "013.traffic.json": "28317b82667fe19e6898d56527f491284a5e964815093a7ffa6d03e8b810ab05",
+    "002.traffic.json": "f90a04167769d653267eadd311949c129ba14e2c10c7ce0769eb49a0ceeb3432",
+    "004.pcap": "317e56cd2b328e2de2fd71d2eb588e6347bd265723755adfa0f2784b170fb718",
+    "008.pcap": "3ed8452a1dac965a2d23fabbe40d5961dbeb17e539d7e650118d1a08247477cd",
+    "002.pcap": "57acf4ecbe1873343987f91400d5f92cb7743b0e63d64166cef3090af6b7b468",
+    "001.pcap": "c7b2e6dd502f3e22f5c8dac65e33fcd03f3c3dc76c4193cd1709187aa5c72f5e",
+    "019.pcap": "1e3ca0aaa98019bc0128145cb70fcfabfd39ce7ec3026bc05c1663935a4ee314",
+    "017.pcap": "9c33d049139f0e908e288c9b57730547ce522d4345262551c31656a54b110870",
+    "003.tcpdump.log": "1e6081cef607ef39eef5dcc74a882e873b69ab13c6321c6218de5762700c7ea7",
+    "016.traffic.json": "23de06479845f25c00a0c52d7d8c6a2a0b2ded83a281490cf494f73e37f5d3f7",
+    "010.tcpdump.log": "26645e825d3a20ae45280cd88b74660428462bcf37191f3255883bb852e74f44",
+    "004.traffic.json": "b54a0c6a3422cd1081a640c3bf60b4f70a0370ec34f44f0fd4a0e8c27243f459",
+    "005.traffic.json": "a07b83b35ae95fe02f6fc6c2ff9f9c2dae464e346b0859abff6d2f80744ea135",
+    "014.tcpdump.log": "ff403d0367f9402587369ced0bc2a99e3ee72cb0f2c1d73ab59306a92e1c4c61",
+    "020.tcpdump.log": "f5ef48de87b754dc70aac49ea2fc8aea1fc61ddc5c65f09620d6df541c9b389f",
+    "015.pcap": "90cf3ff7ad44626eed85fc93c7d278ca183df035cf673b65c61cb1e679960269",
+    "009.tcpdump.log": "e05219a19914517b80ba1ddf4fc99291370afc23b06f8bfc463275fd4d239052",
+    "012.traffic.json": "1827c60597fe854eae5fd1731ce67cba63fd93a689e58758857faeec3dbae5fa",
+    "012.tcpdump.log": "bf6ed8283a899b4ff2be98947eda505b583c5930e936850db4cae906d09e41fc",
+    "000.tcpdump.log": "9b7f0491af736cf2524e6f47edafbf80701604c4fff759bfb9cf2adc6d39cc32",
+    "013.tcpdump.log": "8a7d99c9da2100f75a742a67a5d09076c08ccccef19baae9bad5e55554be14a2",
+    "005.pcap": "2cd70d480fa972a7c30571683eeac04dd75cfb910569ca3159f166642600c45e",
+    "020.traffic.json": "bad9f5783b08079e76f2b906fcf702485a536e15e8e1c2cd0dc57417f8cb2e57",
+    "006.pcap": "41e416676d3d081ac6b8bfb1a44bb2972720422b4b7dc59f1d3d80498fed9633",
+    "017.traffic.json": "b7cbbcf1314a38dd4df3378fbfaae1f6924f6cf460427eab293b220d725461a7",
+    "auth.jsonl": "9c5a620c91005db84872a7b0d7aba6e00d9d06c8c300dac4e2ad57a080a2954b",
+    "015.traffic.json": "df000513e9bf61a9d06ef3377b1b961832e725809bc7be02b3d0410511c3e967",
+    "017.tcpdump.log": "815d3a29b83211ebc712b20dd11555b49a3b716e9c1db90edaa81b7019b16052",
+    "002.tcpdump.log": "72ec2a49fb876292e38943f28268ea7fefa9c60c760e7da8ebce4ac45bb8fcfb",
+    "008.traffic.json": "44bd2a0f263b22763b630780baee19a35a6508e73fc07a1ef478fd37554f0128",
+    "016.pcap": "6f13b371b780be21311370e61fe52ef763174966102f13c494dea75dd2ec3392"
+  }
+}
