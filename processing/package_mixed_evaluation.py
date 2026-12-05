@@ -17,6 +17,7 @@ CAPTURE_SHA256 = "642695e858c408ee797523aa1bddbe802d07cac1f09fdade1288b7a4044713
 MODULES = [
     "__init__",
     "archive_validation",
+    "cicflowmeter_compatibility",
     "colab_run",
     "common",
     "dataset",
@@ -31,6 +32,7 @@ MODULES = [
 FILES = [
     *(f"lab/{name}.py" for name in MODULES),
     "processing/build_vm_flow_dataset.py",
+    "processing/check_cicflowmeter_compatibility.py",
     "ml/evaluate_vm.py",
     "scripts/setup_cicflowmeter.py",
     "scripts/cicflowmeter-pom.xml",
@@ -58,6 +60,7 @@ def package(root, output):
     hashes = {name: file_sha256(path) for name, path in sources.items()}
     metadata = {
         "format": "kappanet-colab-v1",
+        "compatibility_suite": "controlled-v1",
         "campaign": CAMPAIGN,
         "capture_sha256": CAPTURE_SHA256,
         "files_sha256": hashes,

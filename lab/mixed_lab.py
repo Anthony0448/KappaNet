@@ -9,6 +9,7 @@ import ftplib
 import ipaddress
 import json
 import logging
+import os
 import platform
 import random
 import re
@@ -22,6 +23,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import asyncssh
 
+from lab.adaptation_plan import context
 from lab.common import ROOT, cli_entry, digest, save_json, utc_now
 from lab.lab_network import inspect_network
 from lab.mixed_http_client import RequestBudget, http_workload
@@ -31,6 +33,18 @@ from lab.pcap import validate_pcap
 from lab.traffic import http_operation, scan_operation
 
 DISCOVERY, CONTROL = 18002, 18003
+
+
+def verify_receiver_collection(hello):
+    expected = context()
+    remote = hello.get("collection")
+    if hello.get("workload_version") != "kappanet-bounded-v3":
+        raise ValueError("Update both VMs: receiver workload version differs")
+    if expected is None:
+        if remote is not None:
+            raise ValueError("Start the same collection mode on both VMs")
+    elif not isinstance(remote, dict) or any(remote.get(k) != v for k, v in expected.items()):
+        raise ValueError("Generator/receiver collection phases differ")
 
 
 def interface_info(selected=None):
@@ -111,7 +125,23 @@ def schedule(seed, segments):
         attacks.extend(block)
     attacks = attacks[:segments]
     return [
-        {"index": i, "attack": attack, "attack_start": rng.uniform(15, 40)}
+        {
+            "index": i,
+            "attack": attack,
+            "attack_start": rng.uniform(15, 40),
+            "attack_seconds": rng.uniform(10, 14),
+            "benign_interval": rng.uniform(0.5, 1.4),
+            "attack_interval": rng.uniform(0.5, 1),
+            "flood_interval": rng.uniform(0.25, 0.5),
+            "slow_seconds": rng.uniform(2, 4),
+            "benign_weights": [
+                rng.randint(3, 8),
+                rng.randint(1, 3),
+                rng.randint(1, 3),
+                rng.randint(1, 3),
+                rng.randint(1, 3),
+            ],
+        }
         for i, attack in enumerate(attacks)
     ]
 
@@ -180,7 +210,8 @@ async def generate_segment(target, own, user, password, plan, seed):
     records = []
     benign_slots, attack_slots = asyncio.Semaphore(4), asyncio.Semaphore(2)
     tasks = []
-    attack_end = start + plan["attack_start"] + 10
+    attack_seconds = plan.get("attack_seconds", 10)
+    attack_end = start + plan["attack_start"] + attack_seconds
     flood_budget = RequestBudget(attack_end)
 
     async def operation(scenario, deadline):
@@ -199,13 +230,15 @@ async def generate_segment(target, own, user, password, plan, seed):
                     rng,
                     deadline,
                     flood_budget if scenario in ("hulk", "goldeneye") else None,
+                    varied=True,
                 )
             else:
                 protocol = (
                     scenario.split("_")[0]
                     if scenario != "benign"
                     else rng.choices(
-                        ["http", "ssh", "ftp", "benign_login", "benign_keepalive"], [6, 1, 1, 1, 1]
+                        ["http", "ssh", "ftp", "benign_login", "benign_keepalive"],
+                        plan.get("benign_weights", [6, 1, 1, 1, 1]),
                     )[0]
                 )
                 if protocol == "http":
@@ -222,7 +255,7 @@ async def generate_segment(target, own, user, password, plan, seed):
                     result["mean_response_seconds"] = result["max_response_seconds"]
                 elif protocol in ("benign_login", "benign_keepalive"):
                     result = await http_workload(
-                        target, own, user, password, protocol, rng, deadline
+                        target, own, user, password, protocol, rng, deadline, varied=True
                     )
                 else:
                     result = await authentication(
@@ -240,23 +273,36 @@ async def generate_segment(target, own, user, password, plan, seed):
                     "scenario_id": scenario,
                     "reference_category": LABELS[scenario],
                     "label": LABELS[scenario],
-                    "implementation": "kappanet-bounded-v2",
+                    "implementation": "kappanet-bounded-v3",
                 }
             )
 
     async def stream(scenario, begin, end):
         await asyncio.sleep(max(0, start + begin - time.monotonic()))
-        if scenario in ("slow_headers", "slow_body", "goldeneye"):
-            tasks.extend(asyncio.create_task(operation(scenario, start + end)) for _ in range(2))
+        if scenario in ("slow_headers", "slow_body"):
+            while time.monotonic() < start + end - 1:
+                deadline = min(start + end, time.monotonic() + plan.get("slow_seconds", 3))
+                tasks.extend(asyncio.create_task(operation(scenario, deadline)) for _ in range(2))
+                await asyncio.sleep(
+                    min(plan.get("slow_seconds", 3) + 0.5, max(0, start + end - time.monotonic()))
+                )
             return
-        interval = 0.25 if scenario == "hulk" else 0.5
+        interval = (
+            plan.get("benign_interval", 0.5)
+            if scenario == "benign"
+            else plan.get("flood_interval", 0.25)
+            if scenario == "hulk"
+            else plan.get("attack_interval", 0.5)
+        )
         while time.monotonic() < start + end:
             tasks.append(asyncio.create_task(operation(scenario, start + end)))
             await asyncio.sleep(min(interval, max(0, start + end - time.monotonic())))
 
     streams = [stream("benign", 1.25, 55)]
     if plan["attack"]:
-        streams.append(stream(plan["attack"], plan["attack_start"], plan["attack_start"] + 10))
+        streams.append(
+            stream(plan["attack"], plan["attack_start"], plan["attack_start"] + attack_seconds)
+        )
     try:
         await asyncio.gather(*streams)
         await asyncio.gather(*tasks)
@@ -320,9 +366,18 @@ async def receiver(args, info, peer, own_id, peer_id):
         },
         "requirements_sha256": digest(ROOT / "requirements.txt"),
         "scenario_mapping": LABELS,
-        "workload_version": "kappanet-bounded-v2",
+        "workload_version": "kappanet-bounded-v3",
         "unsupported_categories": ["Bot", "DDoS"],
     }
+    manifest["collection"] = (
+        {**context(), "batch_id": os.environ["KAPPANET_BATCH_ID"]} if context() else None
+    )
+    manifest["settings"].update(
+        attack_seconds=[10, 14],
+        background_interval=[0.5, 1.4],
+        slow_operation_seconds=[2, 4],
+        note="Rates are ceilings; actual per-segment profiles are in journals",
+    )
     save_json(folder / "manifest.json", manifest)
     user, password = "lab", secrets.token_urlsafe(24)
     token = secrets.token_hex(24)
@@ -338,6 +393,11 @@ async def receiver(args, info, peer, own_id, peer_id):
         claimed = True
         try:
             hello = await receive(reader, 10)
+            if (
+                hello.get("collection") != context()
+                or hello.get("workload_version") != "kappanet-bounded-v3"
+            ):
+                raise ValueError("Collection phase/version mismatch; update and restart both VMs")
             if (
                 hello.get("v") != 1
                 or hello.get("instance") != peer_id
@@ -375,6 +435,8 @@ async def receiver(args, info, peer, own_id, peer_id):
                     "password": password,
                     "campaign": campaign,
                     "scenarios": sorted(ATTACKS),
+                    "collection": manifest["collection"],
+                    "workload_version": "kappanet-bounded-v3",
                 },
             )
             active = None
@@ -501,9 +563,12 @@ async def generator(args, own, peer, own_id, peer_id):
                 "segments": args.segments,
                 "scenarios": sorted(ATTACKS),
                 "seed": args.seed,
+                "collection": context(),
+                "workload_version": "kappanet-bounded-v3",
             },
         )
         hello = await receive(reader, 120)
+        verify_receiver_collection(hello)
         if hello.get("scenarios") != sorted(ATTACKS):
             raise ValueError("Generator/receiver scenario capabilities differ")
         token = hello["token"]

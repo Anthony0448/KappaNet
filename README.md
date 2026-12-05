@@ -1,15 +1,20 @@
 # KappaNet: CICIDS2017 supervised Random Forest
 
+For VM-adapted binary and multiclass models, use the [campaign collection and training workflow](docs/vm_adaptation.md). It collects a predeclared 6/3/3 campaign split, selects on validation, and compares candidates with the frozen models on untouched test campaigns.
+
 For automated two-VM collection, use the [mixed-traffic launchers](docs/automated_mixed_lab.md): benign HTTP/SSH/FTP alongside nine categories of bounded attack attempts, including Hulk-style and GoldenEye-style HTTP workloads. Capture-only mode supports Ubuntu ARM64 and x86_64; Java extraction remains a later Linux x86_64 step.
 
-The model workflow trains offline on the existing CICIDS2017 CSVs. VM traffic
-collection is a separate testing workflow. New PCAP extraction uses the **original
+The original model workflow trains offline on the existing CICIDS2017 CSVs. The
+adaptation workflow above trains separate candidates from new VM campaigns.
+New PCAP extraction uses the **original
 Java [ahlashkari/CICFlowMeter](https://github.com/ahlashkari/CICFlowMeter)**, pinned
 to a source commit; the similarly named Python package has been removed.
 See [Java extractor setup and pilot validation](docs/cicflowmeter.md) before
 collecting a VM test dataset. Existing CICIDS2017 CSV training needs no extractor.
 
 Evaluate the newly uploaded nine-category capture with the [Colab workflow](docs/colab_mixed_evaluation.md). It packages the original ZIP and both frozen models for native Linux extraction and reproducible scoring.
+
+For poor scores, use the [local diagnostic audit](docs/colab_mixed_evaluation.md#diagnose-a-completed-result-locally) to reproduce predictions, recheck flow labels and compare all 76 features with the training partition before changing models.
 
 The [Phase 4 native replay pilot](docs/phase4_native_pilot.md) documents the verified
 VM PCAP comparison and the command to reproduce it with both frozen models. See the

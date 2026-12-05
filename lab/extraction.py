@@ -104,26 +104,41 @@ def extract_one(path: Path, output: Path) -> Path:
     destination = output / f"{path.stem}.csv"
     sidecar = output / f"{path.stem}.extraction.json"
     raw = output / "raw" / f"{path.name}_Flow.csv"
-    if any(p.exists() for p in (destination, sidecar, raw)):
+    stdout_log = output / f"{path.stem}.java.stdout.log"
+    stderr_log = output / f"{path.stem}.java.stderr.log"
+    if any(p.exists() for p in (destination, sidecar, raw, stdout_log, stderr_log)):
         raise ValueError(f"Output already exists: {destination}; use a fresh output directory")
+
+    def retain_logs(stdout, stderr):
+        for target, value in ((stdout_log, stdout), (stderr_log, stderr)):
+            # TimeoutExpired can expose bytes even when text=True was requested.
+            target.write_text(
+                value.decode(errors="replace") if isinstance(value, bytes) else value or ""
+            )
+
     started = time.monotonic()
     # Upstream deletes existing outputs; isolate each invocation in a fresh directory.
     with tempfile.TemporaryDirectory(prefix="java-cfm-", dir=output) as staging:
-        result = subprocess.run(
-            [*command, str(path.resolve()), str(Path(staging).resolve())],
-            cwd=staging,
-            text=True,
-            capture_output=True,
-            timeout=180,
-            env=dict(os.environ, TZ="UTC"),
-            check=True,
-        )
+        try:
+            result = subprocess.run(
+                [*command, str(path.resolve()), str(Path(staging).resolve())],
+                cwd=staging,
+                text=True,
+                capture_output=True,
+                timeout=180,
+                env=dict(os.environ, TZ="UTC"),
+                check=True,
+            )
+        except subprocess.SubprocessError as error:
+            retain_logs(getattr(error, "stdout", None), getattr(error, "stderr", None))
+            raise
+        retain_logs(result.stdout, result.stderr)
         generated = Path(staging) / f"{path.name}_Flow.csv"
         if not generated.is_file():
             raise ValueError(f"Java CICFlowMeter produced no CSV: {result.stderr[-2000:]}")
-        frame = read_features(generated)
         raw.parent.mkdir(parents=True, exist_ok=True)
         generated.replace(raw)
+        frame = read_features(raw)
         temporary = Path(staging) / "normalized.csv"
         frame.to_csv(temporary, index=False)
         temporary.replace(destination)
@@ -145,6 +160,8 @@ def extract_one(path: Path, output: Path) -> Path:
             "columns": list(frame.columns),
             "stdout": result.stdout,
             "stderr": result.stderr,
+            "stdout_log": stdout_log.name,
+            "stderr_log": stderr_log.name,
             "compatibility": "Header mapping only; CICIDS2017 numerical parity is not certified",
         },
     )

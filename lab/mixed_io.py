@@ -66,6 +66,7 @@ def load_runs(folder):
                 "traffic": {**journal, "random_seed": f"{journal['seed']}:{index}"},
                 "campaign": manifest["campaign"],
                 "campaign_manifest_sha256": digest(folder / "manifest.json"),
+                "collection": manifest.get("collection"),
             }
         )
     return result

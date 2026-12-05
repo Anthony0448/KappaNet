@@ -20,4 +20,7 @@ if [[ "$ROLE" == receiver ]]; then
   sudo install -o root -g root -m 0644 lab/lab_network.py /usr/local/lib/kappanet/lab_network.py
   sudo install -o root -g root -m 0644 scripts/mixed_capture.py /usr/local/lib/kappanet/mixed_capture.py
 fi
+if [[ "${KAPPANET_ADAPTATION_BATCH:-0}" == 1 ]]; then
+  exec .venv/bin/python -m lab.adaptation_collection "$ROLE"
+fi
 exec .venv/bin/python -m lab.mixed_lab "$ROLE" "$@"

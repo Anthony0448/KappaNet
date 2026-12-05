@@ -31,7 +31,7 @@ class RequestBudget:
 
 
 async def http_workload(
-    target, source, user, password, scenario, rng, deadline, budget=None, port=8000
+    target, source, user, password, scenario, rng, deadline, budget=None, port=8000, varied=False
 ):
     record = {
         "start": utc_now(),
@@ -72,6 +72,8 @@ async def http_workload(
             else:
                 keep = scenario in ("goldeneye", "benign_keepalive")
                 maximum = 40 if scenario == "goldeneye" else (3 if keep else 1)
+                if varied and keep:
+                    maximum = rng.randint(3, 8) if scenario == "goldeneye" else rng.randint(1, 5)
                 for _ in range(maximum):
                     if time.monotonic() >= deadline or (
                         budget is not None and not await budget.take()
