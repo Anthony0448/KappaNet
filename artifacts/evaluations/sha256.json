@@ -54,9 +54,5 @@
   "artifacts/evaluations/mixed/results.zip": {
     "bytes": 794508,
     "sha256": "05b2875f8772790a59a295f7bbca2630e9cc71c9a9bd5db881b7e030d9ffa1c9"
-  },
-  "docs/KappaNet_Report.pdf": {
-    "bytes": 447499,
-    "sha256": "38bde0c342b905fe8425adc043b265faf7ec67ce6b37b42f8feb70a4c6417038"
   }
 }
