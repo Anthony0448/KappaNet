@@ -50,6 +50,6 @@ id_ed25519
 
 # Generated metrics/predictions/charts stay local; docs contain curated summaries.
 /results/**
-!/results/.gitkeep
+!/results/colab_mixed_input.zip
 
 # Commit pyproject.toml, uv.lock, and requirements.txt for reproducibility.
