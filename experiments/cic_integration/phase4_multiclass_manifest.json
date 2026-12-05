@@ -1,0 +1,50 @@
+{
+  "seed": 42,
+  "segments": [
+    {
+      "id": "challenge_0",
+      "pcap": "tcp_pcaps/challenge_0.pcap",
+      "source_capture": "Phase 4 v2 challenge / challenge_0",
+      "partition": "exploratory",
+      "split_evidence": "Previously scored in the Phase 4 CIC pilot",
+      "label_source": "Verified Phase 4 v2 HTTP schedules and successful sender journals; UDP markers removed",
+      "uniform_label": "BENIGN"
+    },
+    {
+      "id": "challenge_1",
+      "pcap": "tcp_pcaps/challenge_1.pcap",
+      "source_capture": "Phase 4 v2 challenge / challenge_1",
+      "partition": "exploratory",
+      "split_evidence": "Previously scored in the Phase 4 CIC pilot",
+      "label_source": "Verified Phase 4 v2 HTTP schedules and successful sender journals; UDP markers removed",
+      "uniform_label": "BENIGN"
+    },
+    {
+      "id": "challenge_2",
+      "pcap": "tcp_pcaps/challenge_2.pcap",
+      "source_capture": "Phase 4 v2 challenge / challenge_2",
+      "partition": "exploratory",
+      "split_evidence": "Previously scored in the Phase 4 CIC pilot",
+      "label_source": "Verified Phase 4 v2 HTTP schedules and successful sender journals; UDP markers removed",
+      "uniform_label": "BENIGN"
+    },
+    {
+      "id": "challenge_3",
+      "pcap": "tcp_pcaps/challenge_3.pcap",
+      "source_capture": "Phase 4 v2 challenge / challenge_3",
+      "partition": "exploratory",
+      "split_evidence": "Previously scored in the Phase 4 CIC pilot",
+      "label_source": "Verified Phase 4 v2 HTTP schedules and successful sender journals; UDP markers removed",
+      "uniform_label": "BENIGN"
+    },
+    {
+      "id": "challenge_4",
+      "pcap": "tcp_pcaps/challenge_4.pcap",
+      "source_capture": "Phase 4 v2 challenge / challenge_4",
+      "partition": "exploratory",
+      "split_evidence": "Previously scored in the Phase 4 CIC pilot",
+      "label_source": "Verified Phase 4 v2 HTTP schedules and successful sender journals; UDP markers removed",
+      "uniform_label": "BENIGN"
+    }
+  ]
+}

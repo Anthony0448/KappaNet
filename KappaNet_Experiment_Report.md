@@ -2,8 +2,8 @@
 
 **Project:** Real Time eBPF Machine Learning Project\
 **Baseline experiment date:** December 1, 2026\
-**Report version:** 1.5\
-**Status:** Phases 1–4 and the native CICFlowMeter benign pilot are complete. Live monitoring remains future work.
+**Report version:** 1.6\
+**Status:** Phases 1–4, the native CICFlowMeter benign pilot, and the mixed-campaign offline evaluation are complete. Live monitoring remains future work.
 
 ## 1. Purpose and research question
 
@@ -481,7 +481,7 @@ The benign multiple profile was the main source of development errors. The devel
 
 ### 15.3 Evidence and reproducibility
 
-Replayed the supplied development VM capture on the Mac. Windows, predictions, metrics, gap selection, paired-volume scores, and the duplicate audit matched the Colab exports within numerical tolerance. The development capture SHA-256 was `2e3abb04df749d2fc2cfe72e880271edc1266fba46292faa0d7c09045972679f`. The original Colab `bundle.joblib` has SHA-256 `bf05f57d3cb74cb82a00dc6c8f12256bcb3bcf907fdc95f83566d5f985eb6f8f`. The local Colab archive `phase4_development_results.zip` has SHA-256 `5bb3b5d85d75202301b2c8ea322a2553454c00a83dea343d4ef241be00dd89d5`.
+Replayed the supplied development VM capture on the Mac. Windows, predictions, metrics, gap selection, paired-volume scores, and the duplicate audit matched the Colab exports within numerical tolerance. The development capture SHA-256 was `2e3abb04df749d2fc2cfe72e880271edc1266fba46292faa0d7c09045972679f`. The original Colab `bundle.joblib` has SHA-256 `bf05f57d3cb74cb82a00dc6c8f12256bcb3bcf907fdc95f83566d5f985eb6f8f`. The [Colab development archive](artifacts/evaluations/local-windows/phase-04/development.zip) has SHA-256 `5bb3b5d85d75202301b2c8ea322a2553454c00a83dea343d4ef241be00dd89d5`.
 
 ### 15.4 Independent frozen-model challenge
 
@@ -523,7 +523,7 @@ Five positives per volume and five sessions give limited evidence about performa
 
 ### 15.6 Challenge evidence and reproducibility
 
-The challenge metadata records the exact SHA-256 of the Colab development bundle in Section 15.3. The gap, thresholds, and source contract matched development, and no challenge PCAP hash appeared in the development manifest. Replaying the challenge PCAP archive with that same bundle reproduced all five exported CSVs within numerical tolerance. The challenge capture SHA-256 is `c267199449eaf5c53051bb94cb33b469414ccb9fac42608a04f2ac7a3650faa2`. The local input is `captures_phase4.zip`. The local export `phase4_challenge_results.zip` has SHA-256 `6e6d4762e9007dfb15acfc68f3ce19061efaabd22751ecaef4b5ea9f39bb90b6`.
+The challenge metadata records the exact SHA-256 of the Colab development bundle in Section 15.3. The gap, thresholds, and source contract matched development, and no challenge PCAP hash appeared in the development manifest. Replaying the challenge PCAP archive with that same bundle reproduced all five exported CSVs within numerical tolerance. The challenge capture SHA-256 is `c267199449eaf5c53051bb94cb33b469414ccb9fac42608a04f2ac7a3650faa2`. The [challenge capture](artifacts/generated-traffic/local-windows/phase-04/challenge/captures_phase4.zip) is preserved. The [challenge results archive](artifacts/evaluations/local-windows/phase-04/challenge.zip) has SHA-256 `6e6d4762e9007dfb15acfc68f3ce19061efaabd22751ecaef4b5ea9f39bb90b6`.
 
 ## 16. Partner CIC integration — Frozen-model benign pilot
 
@@ -545,4 +545,8 @@ The pilot replayed the five existing Phase 4 challenge PCAPs with the native Lin
 
 At connection level, any alert on an exported row counted as an alert for its TCP connection. This accounts for the extractor's ability to split a connection into several rows. Both affected connections occurred in the same 10-SYN repeated-cluster window in `challenge_0`. The multiclass model assigned `DoS Hulk` to one row. Every flow came from benign HTTP requests, so each non-benign prediction was a false alarm. The other four sessions produced zero alerts.
 
-The result establishes reproducible inference and a measured false-alarm rate for this lab workload. Phase 4's positive label identifies a repeated timing pattern and remains BENIGN for the partner's flow models. Attack recall, generalization to other workloads, and feature-value parity with the original CICIDS2017 training CSVs remain open. Further supervised training requires compatible labeled positives and benign traffic with a capture-separated holdout. The local native result archive `CIC_Native_Comparison.zip` has SHA-256 `ca6647c8163a6cd0e992c7510b18e4b238668da00b3c1d12fb72f30ff3a066d6`. [Reproduction guide](docs/phase4_native_pilot.md) · [Verified comparison summary](docs/results/cic_native/summary.csv)
+The result establishes reproducible inference and a measured false-alarm rate for this lab workload. Phase 4's positive label identifies a repeated timing pattern and remains BENIGN for the partner's flow models. Attack recall, generalization to other workloads, and feature-value parity with the original CICIDS2017 training CSVs remain open. Further supervised training requires compatible labeled positives and benign traffic with a capture-separated holdout. The [native comparison archive](artifacts/evaluations/cic-phase4/native-comparison.zip) has SHA-256 `ca6647c8163a6cd0e992c7510b18e4b238668da00b3c1d12fb72f30ff3a066d6`. [Reproduction guide](docs/phase4_native_pilot.md) · [Verified comparison summary](docs/results/cic_native/summary.csv)
+
+## 17. Mixed VM campaign — Frozen-model transfer
+
+The external evaluation in the [CS 171 report](docs/KappaNet_Report.pdf) used the frozen binary and multiclass models on a single mixed VM campaign of 22 segments. The evaluation scored 4,708 of 4,715 exported flow rows. The binary model detected 3 of the 456 attack-labeled rows and flagged 203 of 4,252 benign rows. Re-scoring the same features reproduced all binary decisions. Average precision was 0.0883 at 0.0969 attack prevalence, and ROC-AUC was 0.4863. This evaluation used the campaign labels and the saved operating point. The segments are correlated, and the extractor checks leave CICIDS2017 training-feature parity open. [Scored inputs, results, and provenance](artifacts/evaluations/README.md#mixed-vm-campaign)

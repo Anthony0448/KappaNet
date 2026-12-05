@@ -1,0 +1,62 @@
+{
+  "artifacts/evaluations/cic-phase4/false-alarms.csv": {
+    "bytes": 1228,
+    "sha256": "3cd1bf7ce462c3cb90661e0deeb9334c53d5aea3c4ae3f513d2b87cb7af0dc13"
+  },
+  "artifacts/evaluations/cic-phase4/feature-mapping.csv": {
+    "bytes": 2774,
+    "sha256": "3b6539d14deb51729286cf1af8bd17332aa199a74f14cde567cf786a995edd31"
+  },
+  "artifacts/evaluations/cic-phase4/mac/metadata.json": {
+    "bytes": 1443,
+    "sha256": "8cf985d7339a8b902bc3d45f236a877bd3afe652bd3b047d1bdd8f8234354dbb"
+  },
+  "artifacts/evaluations/cic-phase4/mac/normalized_flows.csv": {
+    "bytes": 1385819,
+    "sha256": "cc73c1e2b979f338703755fc48629542eb5b0d4c5e3aa4abcf2ce0b6bd2f9273"
+  },
+  "artifacts/evaluations/cic-phase4/mac/phase4_predictions.csv": {
+    "bytes": 403253,
+    "sha256": "d5e11b4dcdbdaec75b091bc2c8f3fd5f0fc7f6bda3f223dee0821b4b61b579d6"
+  },
+  "artifacts/evaluations/cic-phase4/native-comparison.zip": {
+    "bytes": 1411697,
+    "sha256": "ca6647c8163a6cd0e992c7510b18e4b238668da00b3c1d12fb72f30ff3a066d6"
+  },
+  "artifacts/evaluations/cic-smoke/results.zip": {
+    "bytes": 8222,
+    "sha256": "a4bb3ee96c914a3a568e34a7f840b1b3e4af1430af30da3aa26a54d4c9e85c6d"
+  },
+  "artifacts/evaluations/local-windows/phase-02/results.zip": {
+    "bytes": 3606,
+    "sha256": "53e3c4e0bd32e4066184bb028d3eea8f8755365395cedeb5c3d0dad5f8d34425"
+  },
+  "artifacts/evaluations/local-windows/phase-03/frozen-bundle.joblib": {
+    "bytes": 805372,
+    "sha256": "bd75a828f11cbcd422f6126d448322a12db172c4b4e912ff4795ef5e70532d18"
+  },
+  "artifacts/evaluations/local-windows/phase-04/challenge.zip": {
+    "bytes": 39261,
+    "sha256": "6e6d4762e9007dfb15acfc68f3ce19061efaabd22751ecaef4b5ea9f39bb90b6"
+  },
+  "artifacts/evaluations/local-windows/phase-04/development.zip": {
+    "bytes": 141999,
+    "sha256": "5bb3b5d85d75202301b2c8ea322a2553454c00a83dea343d4ef241be00dd89d5"
+  },
+  "artifacts/evaluations/mixed/binary-score-replay/attack_scores.csv": {
+    "bytes": 459429,
+    "sha256": "2a34c46780ba5d183b41dfab0945e0e4036f85ebbe225ea046bbb69823f2b510"
+  },
+  "artifacts/evaluations/mixed/binary-score-replay/metrics.json": {
+    "bytes": 375,
+    "sha256": "5129eb415622433f3c8e581ff33631f0c56d84b82938e0e205ed1abaacebb907"
+  },
+  "artifacts/evaluations/mixed/results.zip": {
+    "bytes": 794508,
+    "sha256": "05b2875f8772790a59a295f7bbca2630e9cc71c9a9bd5db881b7e030d9ffa1c9"
+  },
+  "docs/KappaNet_Report.pdf": {
+    "bytes": 447499,
+    "sha256": "38bde0c342b905fe8425adc043b265faf7ec67ce6b37b42f8feb70a4c6417038"
+  }
+}

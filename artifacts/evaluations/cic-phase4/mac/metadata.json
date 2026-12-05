@@ -1,0 +1,46 @@
+{
+  "stage": "challenge",
+  "sessions": [
+    "challenge_0",
+    "challenge_1",
+    "challenge_2",
+    "challenge_3",
+    "challenge_4"
+  ],
+  "capture_sha256": "c267199449eaf5c53051bb94cb33b469414ccb9fac42608a04f2ac7a3650faa2",
+  "partner_commit": "b433245805bca8112a880878bde1fdb13ce84a9b",
+  "extractor_core_commit": "98a5ebad0df579cc8b43eedd3421b3ae87699901",
+  "packet_reader": "local IPv4 TCP PCAP replay, not native jNetPcap",
+  "tcp_packets_by_session": {
+    "challenge_0": 2902,
+    "challenge_1": 2900,
+    "challenge_2": 2900,
+    "challenge_3": 2900,
+    "challenge_4": 2900
+  },
+  "replay_source_sha256": {
+    "phase4_benign.py": "f12fa6863e3737b3b19f5b19a2efe51e95272b4ba110d3b97e511d3d4551c52f",
+    "ReplayTcp.java": "7f5f6bd8b6fe60a1250be055fe8f606d017403bb7560c25f26e812d27e81cb4f",
+    "build_replay.sh": "f4d7a283a98278896b6eec33d6430eec884f4ef8efac1f37f452d160e4707730"
+  },
+  "smoke_native_comparison": {
+    "pcap_sha256": "08a1bb02fc4512c39987dc22e7b85d1e5637bd4831db7c69b827cb362b5a8077",
+    "packet_count": 120,
+    "matching_rows": 24,
+    "matching_features": 76
+  },
+  "model_sha256": {
+    "binary": "21e399f57a21ca6af9aa4f3163cba2d3975e9f58f4ba832a2034bb375263923b",
+    "multiclass": "e3dce5c67db6298daac9b0a3511127463ba946a43140da7f66b343e5305d5a6c"
+  },
+  "classes": {
+    "binary": {
+      "BENIGN": 2891,
+      "ATTACK": 2
+    },
+    "multiclass": {
+      "BENIGN": 2892,
+      "DoS Hulk": 1
+    }
+  }
+}

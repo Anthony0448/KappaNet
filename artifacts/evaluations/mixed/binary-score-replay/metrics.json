@@ -1,0 +1,10 @@
+{
+  "flows": 4708,
+  "attack_flows": 456,
+  "hard_predictions_matched": 4708,
+  "attack_prevalence": 0.09685641461342395,
+  "average_precision": 0.08834586457279633,
+  "roc_auc": 0.48629566478519914,
+  "model_sha256": "21e399f57a21ca6af9aa4f3163cba2d3975e9f58f4ba832a2034bb375263923b",
+  "dataset_sha256": "cead677aec18b78f4f11bbd7c2ab6b231505e2468575045b974d7fab6e6cc792"
+}

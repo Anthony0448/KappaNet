@@ -23,13 +23,15 @@ This pilot measures benign false alarms on one lab workload. It leaves attack re
 
 ## Reproduce on x86-64 Linux
 
-Follow [the Java setup guide](cicflowmeter.md), then use the [original Phase 4 challenge ZIP](../artifacts/generated-traffic/local-windows/phase-04/challenge/captures_phase4.zip) and the `mac/` directory from the companion `CIC_Native_Replay.zip`. That directory contains `metadata.json`, `normalized_flows.csv`, and `phase4_predictions.csv`. Run from this repository with the locked Python environment active:
+Follow [the Java setup guide](cicflowmeter.md), then use the [original Phase 4 challenge ZIP](../artifacts/generated-traffic/local-windows/phase-04/challenge/captures_phase4.zip) and the bundled [Mac replay reference](../artifacts/evaluations/cic-phase4/mac/). That directory contains `metadata.json`, `normalized_flows.csv`, and `phase4_predictions.csv`. Run from this repository with the locked Python environment active:
 
 ```bash
 python processing/compare_phase4_native.py \
-  --capture /path/to/captures_phase4.zip \
-  --mac /path/to/CIC_Native_Replay/mac \
+  --capture artifacts/generated-traffic/local-windows/phase-04/challenge/captures_phase4.zip \
+  --mac artifacts/evaluations/cic-phase4/mac \
   --output results/phase4_native_replay
 ```
 
 The command verifies the capture and model hashes, retains native raw CSVs and logs, and writes the re-scored predictions. Review `summary.csv` for row pairing and model agreement. `feature_comparison.csv`, `paired_differences.csv`, and the unmatched-row exports identify any discrepancies.
+
+The [archived native comparison](../artifacts/evaluations/cic-phase4/native-comparison.zip) also supports [re-scoring on macOS or Linux](reproduce.md#frozen-cicids2017-models-on-archived-flows).
